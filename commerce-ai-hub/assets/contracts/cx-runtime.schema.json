@@ -1,0 +1,1131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yf-ai:runtime:2.4-finads-draft",
+  "title": "运行机制2.3的CX候选数据合同；非已运行兼容证明",
+  "$defs": {
+    "Budget": {
+      "type": "object",
+      "properties": {
+        "logicalUsed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "physicalUsed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "toolUsed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "reservedRequiredSuffix": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "costCap": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "knownSpent": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "reservedWorstCost": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "uncertainHold": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CNY"
+          ]
+        }
+      },
+      "required": [
+        "logicalUsed",
+        "physicalUsed",
+        "toolUsed",
+        "reservedRequiredSuffix",
+        "costCap",
+        "knownSpent",
+        "reservedWorstCost",
+        "uncertainHold",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "Call": {
+      "type": "object",
+      "properties": {
+        "logicalCallId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "taskId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "operationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "requestHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "frozenRequestRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "logicalReserved": {
+          "const": true
+        },
+        "status": {
+          "enum": [
+            "RESERVED",
+            "RUNNING",
+            "VALIDATED",
+            "FAILED",
+            "UNCERTAIN"
+          ]
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attemptId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "ordinal": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              },
+              "requestHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "providerRequestId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 1024
+              },
+              "status": {
+                "enum": [
+                  "RESERVED",
+                  "SENT",
+                  "SUCCEEDED",
+                  "FAILED_DEFINITE",
+                  "UNCERTAIN"
+                ]
+              },
+              "reservedWorstCost": {
+                "type": "string",
+                "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+              },
+              "knownCost": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uncertainHold": {
+                "type": "string",
+                "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+              },
+              "pricingRef": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "responseRef": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 1024
+              },
+              "responseHash": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "usage": {
+                "type": "object",
+                "properties": {
+                  "inputTokens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "outputTokens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "cachedInputTokens": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "inputTokens",
+                  "outputTokens",
+                  "cachedInputTokens"
+                ],
+                "additionalProperties": false
+              },
+              "settlementKey": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "settled": {
+                "type": "boolean"
+              },
+              "sentAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "endedAt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "attemptId",
+              "ordinal",
+              "requestHash",
+              "providerRequestId",
+              "status",
+              "reservedWorstCost",
+              "knownCost",
+              "uncertainHold",
+              "pricingRef",
+              "responseRef",
+              "responseHash",
+              "usage",
+              "settlementKey",
+              "settled",
+              "sentAt",
+              "endedAt"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "validatedResponseRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "validatedResponseHash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "logicalCallId",
+        "taskId",
+        "planVersion",
+        "operationKey",
+        "round",
+        "ordinal",
+        "requestHash",
+        "frozenRequestRef",
+        "logicalReserved",
+        "status",
+        "attempts",
+        "validatedResponseRef",
+        "validatedResponseHash",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "PhysicalAttempt": {
+      "type": "object",
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "requestHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "providerRequestId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "status": {
+          "enum": [
+            "RESERVED",
+            "SENT",
+            "SUCCEEDED",
+            "FAILED_DEFINITE",
+            "UNCERTAIN"
+          ]
+        },
+        "reservedWorstCost": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "knownCost": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertainHold": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]{1,6})?$"
+        },
+        "pricingRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "responseRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "responseHash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "inputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "outputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cachedInputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "inputTokens",
+            "outputTokens",
+            "cachedInputTokens"
+          ],
+          "additionalProperties": false
+        },
+        "settlementKey": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "settled": {
+          "type": "boolean"
+        },
+        "sentAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "ordinal",
+        "requestHash",
+        "providerRequestId",
+        "status",
+        "reservedWorstCost",
+        "knownCost",
+        "uncertainHold",
+        "pricingRef",
+        "responseRef",
+        "responseHash",
+        "usage",
+        "settlementKey",
+        "settled",
+        "sentAt",
+        "endedAt"
+      ],
+      "additionalProperties": false
+    },
+    "SharedStep": {
+      "type": "object",
+      "properties": {
+        "stepCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "inputFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "phase": {
+          "enum": [
+            "CLAIMED",
+            "READY",
+            "FAILED",
+            "UNCERTAIN"
+          ]
+        },
+        "ownerTaskId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "ownerToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "leaseUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dependencyVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "artifactRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "artifactHash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "stepCode",
+        "inputFingerprint",
+        "phase",
+        "ownerTaskId",
+        "ownerToken",
+        "leaseUntil",
+        "dependencyVersions",
+        "artifactRef",
+        "artifactHash"
+      ],
+      "additionalProperties": false
+    },
+    "TaskCheckpoint": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "DIRECT",
+            "BOUNDED"
+          ]
+        },
+        "taskInputHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "phase": {
+          "enum": [
+            "OBSERVE",
+            "AWAIT_MODEL",
+            "AWAIT_TOOL",
+            "FINISH"
+          ]
+        },
+        "roundReserved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "activeRound": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 3
+        },
+        "operationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "callOrdinal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "completedCallIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "schemaRepairUsed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "taskInputHash",
+        "phase",
+        "roundReserved",
+        "activeRound",
+        "operationKey",
+        "callOrdinal",
+        "completedCallIds",
+        "schemaRepairUsed"
+      ],
+      "additionalProperties": false
+    },
+    "TaskRecord": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "analysisId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "nodeKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "agentId": {
+          "enum": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A09",
+            "ADS_OPERATIONS"
+          ]
+        },
+        "taskType": {
+          "enum": [
+            "PLAN",
+            "DOMAIN",
+            "EVIDENCE",
+            "SYNTHESIS",
+            "REVIEW",
+            "REPORT_REPAIR"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "DIRECT",
+            "BOUNDED"
+          ]
+        },
+        "state": {
+          "enum": [
+            "PENDING",
+            "READY",
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "SKIPPED",
+            "CANCELLED"
+          ]
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "inputRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "inputHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "outputRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "outputHash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completionKind": {
+          "enum": [
+            null,
+            "COMPLETE",
+            "NEED_EVIDENCE"
+          ]
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/TaskCheckpoint"
+        },
+        "leaseToken": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "leaseUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "taskId",
+        "analysisId",
+        "planVersion",
+        "nodeKey",
+        "agentId",
+        "taskType",
+        "mode",
+        "state",
+        "attempt",
+        "inputRef",
+        "inputHash",
+        "outputRef",
+        "outputHash",
+        "completionKind",
+        "checkpoint",
+        "leaseToken",
+        "leaseUntil",
+        "availableAt"
+      ],
+      "additionalProperties": false
+    },
+    "MessageRecord": {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "analysisId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "type": {
+          "enum": [
+            "TASK",
+            "RESULT",
+            "EVIDENCE_REQUEST",
+            "REVIEW"
+          ]
+        },
+        "senderTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recipientTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payloadRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "payloadHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "causationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dedupKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "deliveryState": {
+          "enum": [
+            "PENDING",
+            "LEASED",
+            "CONSUMED",
+            "DEAD"
+          ]
+        },
+        "deliveryAttempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "leaseToken": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        },
+        "leaseUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "availableAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "messageId",
+        "analysisId",
+        "planVersion",
+        "type",
+        "senderTaskId",
+        "recipientTaskId",
+        "payloadRef",
+        "payloadHash",
+        "causationId",
+        "dedupKey",
+        "deliveryState",
+        "deliveryAttempts",
+        "leaseToken",
+        "leaseUntil",
+        "availableAt",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "runtimeVersion": {
+      "enum": [
+        "2.3",
+        "2.4"
+      ]
+    },
+    "contractVersion": {
+      "enum": [
+        "2.0-cx-draft",
+        "2.1-finads-draft"
+      ]
+    },
+    "planVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "urn:yf-ai:contracts:2.1-finads-draft#/$defs/PlanDraft"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "callLedger": {
+      "type": "object",
+      "maxProperties": 16,
+      "additionalProperties": {
+        "$ref": "#/$defs/Call"
+      }
+    },
+    "sharedSteps": {
+      "type": "object",
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/SharedStep"
+      }
+    },
+    "retrievalSlots": {
+      "type": "object",
+      "maxProperties": 16,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "questionFingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "roundReserved": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "activeRound": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 2
+          },
+          "attemptedStrategies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "minItems": 0,
+            "maxItems": 6
+          }
+        },
+        "required": [
+          "questionFingerprint",
+          "roundReserved",
+          "activeRound",
+          "attemptedStrategies"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "correction": {
+      "type": "object",
+      "properties": {
+        "used": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            null,
+            "REPORT_ONLY",
+            "EVIDENCE"
+          ]
+        },
+        "reportRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "claimedByTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "used",
+        "kind",
+        "reportRevision",
+        "claimedByTaskId"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "candidateDigest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "enum": [
+            null,
+            "PASS",
+            "REVISE",
+            "INSUFFICIENT"
+          ]
+        },
+        "outcomeRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "candidateDigest",
+        "decision",
+        "outcomeRef"
+      ],
+      "additionalProperties": false
+    },
+    "phase": {
+      "enum": [
+        "PLANNING",
+        "ANALYSIS"
+      ]
+    }
+  },
+  "required": [
+    "runtimeVersion",
+    "contractVersion",
+    "planVersion",
+    "plan",
+    "budget",
+    "callLedger",
+    "sharedSteps",
+    "retrievalSlots",
+    "correction",
+    "review",
+    "phase"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "PLANNING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "plan": {
+            "type": "null"
+          },
+          "sharedSteps": {
+            "maxProperties": 0
+          },
+          "retrievalSlots": {
+            "maxProperties": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "plan": {
+            "allOf": [
+              {
+                "$ref": "urn:yf-ai:contracts:2.1-finads-draft#/$defs/PlanDraft"
+              },
+              {
+                "properties": {
+                  "uncoveredGoals": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

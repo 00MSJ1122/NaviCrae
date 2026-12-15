@@ -1,0 +1,7 @@
+[project]
+name = "agent-erp"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["fastapi", "uvicorn", "sqlalchemy>=2.0", "pymysql[rsa]", "pydantic-settings", "jsonschema", "python-multipart", "openpyxl"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

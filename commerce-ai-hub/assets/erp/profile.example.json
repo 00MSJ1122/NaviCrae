@@ -1,0 +1,15 @@
+{
+  "profileId": "replace-after-confirmation",
+  "published": false,
+  "mappingVersion": "REQUIRES_OWNER_CONFIRMATION",
+  "localActorId": "",
+  "localTenantId": "",
+  "environment": "sandbox",
+  "localStoreId": "",
+  "erpActorId": 0,
+  "erpTenantId": 0,
+  "erpStoreId": 0,
+  "platform": "",
+  "store_name": "",
+  "site": ""
+}

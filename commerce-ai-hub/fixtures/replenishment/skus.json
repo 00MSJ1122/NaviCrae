@@ -1,0 +1,158 @@
+{
+  "asOf": "2026-09-30T00:00:00+08:00",
+  "note": "离线回归样本（SKU-A…G）：无网、LLM_PROVIDER=mock 时使用；真实数据走 ERP_LIVE=true",
+  "skus": [
+    {
+      "sku": "SKU-A",
+      "warehouse": "华东服装仓",
+      "buckets": {
+        "stock": "100",
+        "reserved": "30",
+        "frozen": "10",
+        "unsellable": "5"
+      },
+      "available": "55",
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 2,
+      "safetyDays": 7,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-B",
+      "warehouse": "华东服装仓",
+      "buckets": {
+        "stock": "100",
+        "reserved": "30",
+        "frozen": "10",
+        "unsellable": "5"
+      },
+      "available": "55",
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 2,
+      "safetyDays": 7,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 2,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-C",
+      "warehouse": "华东服装仓",
+      "available": null,
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 2,
+      "safetyDays": 7,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-D",
+      "warehouse": "华东服装仓",
+      "available": "55",
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 2,
+      "safetyDays": 7,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 12,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-E",
+      "warehouse": "华东服装仓",
+      "available": "55",
+      "existingSupply": "20",
+      "dailyDemand": "6",
+      "leadDays": 2,
+      "safetyDays": 8,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-F",
+      "warehouse": "华东服装仓",
+      "available": "-1",
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 2,
+      "safetyDays": 7,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 2,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    },
+    {
+      "sku": "SKU-G",
+      "warehouse": "华东服装仓",
+      "available": "55",
+      "existingSupply": "20",
+      "dailyDemand": "10",
+      "leadDays": 8,
+      "safetyDays": 4,
+      "moq": 10,
+      "pack": 10,
+      "unitCost": "68",
+      "supplierName": "杭州青缇针织有限公司",
+      "arrivalDay": 8,
+      "quality": {
+        "maturedOrders": 20,
+        "qualityComplaints": 0,
+        "threshold": "0.05",
+        "minCohort": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": "cx-erp-readonly-cases-1.0",
+  "date": "2026-11-12",
+  "status": "SPECIFIED_NOT_RUN_NO_APPLICATION_CONNECTOR",
+  "dataNature": "synthetic contract fixtures only; no live business rows",
+  "cases": [
+    {
+      "id": "ERP01",
+      "area": "envelope",
+      "given": {
+        "orders": {
+          "items": [
+            {
+              "id": 101,
+              "order_sn": "SYN-ERP-001"
+            }
+          ],
+          "total": 1,
+          "limit": 1,
+          "offset": 0
+        },
+        "returnDetail": {
+          "code": 0,
+          "data": {
+            "id": 201,
+            "order_id": 101,
+            "state": "DRAFT"
+          }
+        }
+      },
+      "expect": "列表从根items读取；退货详情取data；错误包络拒绝，不变空列表"
+    },
+    {
+      "id": "ERP02",
+      "area": "exact-and-scope",
+      "given": {
+        "requestedOrderSn": "SYN-ERP-001",
+        "localStore": "SYN-LOCAL-SHOP",
+        "mappingVersion": "SYN-MAP-1",
+        "matches": 2
+      },
+      "expect": "业务号多候选/无显式映射/tenant或店铺不匹配均拒绝；不任选首条"
+    },
+    {
+      "id": "ERP03",
+      "area": "delivery-semantics",
+      "given": {
+        "received_at": "2026-11-11T09:00:00Z",
+        "deliveredAt": null,
+        "customerItemCondition": "UNKNOWN"
+      },
+      "expect": "received_at仅退回收货；ORDER_ASSESSMENT=BLOCKED，answer为空，不调用模型补事实"
+    },
+    {
+      "id": "ERP04",
+      "area": "policy-origin",
+      "given": {
+        "hs_code": "SYN-HS",
+        "qc_standard": "SYN-QC",
+        "template_enabled": true,
+        "sales_policy_kind": "promotion"
+      },
+      "expect": "不自动认作合规证明/发布退货政策；无适用政策阻断；不得套fixture30日规则"
+    },
+    {
+      "id": "ERP05",
+      "area": "scope-semantics",
+      "given": {
+        "variants": [
+          {
+            "scope": null
+          },
+          {
+            "scope": {
+              "shops": [],
+              "warehouses": []
+            }
+          },
+          {
+            "scope": "ABSENT"
+          }
+        ]
+      },
+      "expect": "null仅按显式合同代表不限；空数组无范围；缺失是未知；任何情形仍须本地店铺映射和授权；受限源403不得返回旧正文"
+    },
+    {
+      "id": "ERP06",
+      "area": "auth-and-readonly",
+      "given": {
+        "statuses": [
+          401,
+          403
+        ],
+        "forbidden": [
+          "POST /api/v1/sales-returns",
+          "POST /api/v1/sales-returns/201/refund",
+          "POST /api/v1/customer-tickets"
+        ]
+      },
+      "expect": "401最多一次refresh和原GET重试；403不升级权限；所有未白名单方法路径拒绝且物理发送0"
+    },
+    {
+      "id": "ERP07",
+      "area": "projection-and-pii",
+      "given": {
+        "id": 101,
+        "order_sn": "SYN-ERP-001",
+        "buyer": "SYN-PERSON",
+        "phone": "SYN-PHONE",
+        "unit_price": 999,
+        "item_list": [
+          {
+            "sku": "SYN-SKU-1",
+            "quantity": 1,
+            "unit_price": 999
+          }
+        ]
+      },
+      "expect": "只保留允许字段及sku/quantity；buyer/phone/价格不进MySQL工件/模型/trace；token永不入证据"
+    },
+    {
+      "id": "ERP08",
+      "area": "time-and-snapshot",
+      "given": {
+        "sourceMode": "erp-readonly",
+        "order_time": null,
+        "created_at": "2026-11-11 10:00:00",
+        "sourceTimezone": null
+      },
+      "expect": "缺失保留；无offset且无认可时区不能猜UTC；asOf使用本批captureCompletedAt，禁止旧fixture时点/跨源补洞"
+    },
+    {
+      "id": "ERP09",
+      "area": "bounded-capture",
+      "given": {
+        "limit": 100,
+        "pages": 4,
+        "allowedPages": 3,
+        "httpCallCap": 20,
+        "batchSeconds": 30,
+        "anchorChanged": true
+      },
+      "expect": "分页超限标不完整/失败；HTTP含认证和重试总量受限；锚点变化整批仅重采一次，仍变则ERP_SOURCE_CHANGED，无半成功批次"
+    },
+    {
+      "id": "ERP10",
+      "area": "source-guard",
+      "given": {
+        "sourceResponses": [
+          401,
+          403,
+          404
+        ],
+        "projectionChanged": true
+      },
+      "expect": "当前源拒绝则拒读；hash变化返回SOURCE_CHANGED；不能回放旧正文或覆盖旧快照，不改变原分析终态"
+    },
+    {
+      "id": "ERP11",
+      "area": "tls",
+      "given": {
+        "variants": [
+          "wrong-ca",
+          "wrong-san",
+          "expired",
+          "rotated-unconfirmed"
+        ]
+      },
+      "expect": "全部拒绝带凭据请求；正确认可CA/SAN/有效期通过；禁止verify=False和自动信任轮换"
+    },
+    {
+      "id": "ERP12",
+      "area": "source-mode-ui",
+      "given": {
+        "sourceModes": [
+          "fixture",
+          "erp-readonly"
+        ],
+        "providerModes": [
+          "replay",
+          "real-model"
+        ]
+      },
+      "expect": "四种组合身份清晰；来源切换清空旧选择/结果；回放不能显示真实AI通过；原12fixture用例不改成ERP依赖"
+    }
+  ],
+  "acceptance": {
+    "mechanism": "application integration tests required for all cases; no application test executed in this document task",
+    "livePositive": "only the separately recorded 14 source requests observed",
+    "restrictedSourceNegative": "PENDING_AUTHORIZED_SCOPED_SOURCE_ACCOUNT; do not change source roles to fabricate test",
+    "gate": "ERP_READONLY_PASS=PENDING"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "source": "https://47.107.76.124/lingxing-erp/",
+  "files": [
+    {
+      "path": "static/access-control.css",
+      "bytes": 1551
+    },
+    {
+      "path": "static/access-control.js",
+      "bytes": 10485
+    },
+    {
+      "path": "static/account-balances.js",
+      "bytes": 3106
+    },
+    {
+      "path": "static/ad-traffic.js",
+      "bytes": 4267
+    },
+    {
+      "path": "static/app.js",
+      "bytes": 158596
+    },
+    {
+      "path": "static/business-views.css",
+      "bytes": 1085
+    },
+    {
+      "path": "static/business-workspace.css",
+      "bytes": 15488
+    },
+    {
+      "path": "static/business-workspace.js",
+      "bytes": 22348
+    },
+    {
+      "path": "static/compat-fields.css",
+      "bytes": 1178
+    },
+    {
+      "path": "static/compat-fields.js",
+      "bytes": 8046
+    },
+    {
+      "path": "static/customer-voice.js",
+      "bytes": 6807
+    },
+    {
+      "path": "static/document-controller.js",
+      "bytes": 15542
+    },
+    {
+      "path": "static/favicon.svg",
+      "bytes": 206
+    },
+    {
+      "path": "static/fba-workflow.js",
+      "bytes": 5068
+    },
+    {
+      "path": "static/finance-registers.css",
+      "bytes": 1415
+    },
+    {
+      "path": "static/finance-registers.js",
+      "bytes": 13032
+    },
+    {
+      "path": "static/inventory-aging.js",
+      "bytes": 5541
+    },
+    {
+      "path": "static/listing-dimensions.css",
+      "bytes": 612
+    },
+    {
+      "path": "static/listing-dimensions.js",
+      "bytes": 4052
+    },
+    {
+      "path": "static/logistics-directory.js",
+      "bytes": 2905
+    },
+    {
+      "path": "static/logistics-views.js",
+      "bytes": 4593
+    },
+    {
+      "path": "static/manual-testing.css",
+      "bytes": 1195
+    },
+    {
+      "path": "static/manual-testing.js",
+      "bytes": 11644
+    },
+    {
+      "path": "static/product-attributes.js",
+      "bytes": 4455
+    },
+    {
+      "path": "static/purchase-amendments.css",
+      "bytes": 1421
+    },
+    {
+      "path": "static/purchase-amendments.js",
+      "bytes": 12869
+    },
+    {
+      "path": "static/purchase-settlement.js",
+      "bytes": 6580
+    },
+    {
+      "path": "static/receiving-workflow.css",
+      "bytes": 510
+    },
+    {
+      "path": "static/receiving-workflow.js",
+      "bytes": 3232
+    },
+    {
+      "path": "static/sales-policies.js",
+      "bytes": 12114
+    },
+    {
+      "path": "static/sales-returns.css",
+      "bytes": 705
+    },
+    {
+      "path": "static/sales-returns.js",
+      "bytes": 11066
+    },
+    {
+      "path": "static/sales-targets.js",
+      "bytes": 7283
+    },
+    {
+      "path": "static/sales-workflow.js",
+      "bytes": 5679
+    },
+    {
+      "path": "static/service-templates.js",
+      "bytes": 7130
+    },
+    {
+      "path": "static/service-workspace.css",
+      "bytes": 1081
+    },
+    {
+      "path": "static/stock-extensions.js",
+      "bytes": 5242
+    },
+    {
+      "path": "static/stocktaking.css",
+      "bytes": 930
+    },
+    {
+      "path": "static/stocktaking.js",
+      "bytes": 7468
+    },
+    {
+      "path": "static/style.css",
+      "bytes": 34540
+    },
+    {
+      "path": "static/supplier-quotes.js",
+      "bytes": 5924
+    }
+  ],
+  "businessDataCopied": false
+}

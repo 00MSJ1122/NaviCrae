@@ -1,0 +1,4 @@
+* text=auto eol=lf
+assets/** -text
+fixtures/demo/seed.json -text
+evals/*.json -text

@@ -1,0 +1,88 @@
+#workspace:has(> .home-page){overflow:hidden}
+.home-page{height:100%;min-height:0;min-width:0;display:grid;grid-template-rows:auto auto minmax(0,.9fr) minmax(0,1fr);gap:12px;padding:14px 20px}
+.home-page .home-heading{min-width:0;min-height:38px;margin:0;gap:12px}
+.home-page .home-heading h1{font-size:18px;margin:0 0 2px}
+.home-page .home-heading p{font-size:11px}
+.home-page .home-heading>div:last-child{flex:none}
+.home-page .metric-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin:0;gap:12px;min-width:0}
+.home-page .metric-grid article{min-width:0;min-height:0;padding:10px 14px}
+.home-page .metric-grid span,.home-page .metric-grid em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-page .metric-grid strong{font-size:21px;line-height:1.3;margin:5px 0 3px;white-space:nowrap}
+.home-page .metric-grid em{display:block;font-size:10px}
+.home-page .dashboard-grid,.home-page .dashboard-grid.lower{grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);min-height:0;margin:0;gap:12px}
+.home-page .dashboard-grid>article{min-width:0;min-height:0;padding:12px 14px}
+.home-page .chart-card,.home-page .alert-card,.home-page .quick-card{display:flex;flex-direction:column;overflow:hidden}
+.home-page .dashboard-grid article>header{flex:none;min-height:28px;gap:10px;margin-bottom:10px}
+.home-page .chart-card header,.home-page .todo-card header{min-height:36px}
+.home-page .dashboard-grid header b{font-size:14px}
+.home-page .chart{flex:1;min-height:0;height:auto;gap:12px;padding:12px 10px 0}
+.home-page .chart>div:not(.dashboard-chart-empty){display:grid;grid-template-rows:minmax(0,1fr) 22px;min-width:0;min-height:0}
+.home-page .chart .dashboard-trend-track{display:flex;align-items:flex-end;justify-content:center;min-height:0;height:100%}
+.home-page .chart i{display:block;height:var(--bar-height);min-height:3px}
+.home-page .chart small{height:22px;text-align:center;white-space:nowrap}
+.home-page .chart .dashboard-chart-empty{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
+.home-page .dashboard-chart-empty span{font-size:13px;color:#778598}
+.home-page .dashboard-chart-empty small{height:auto;padding:0;font-size:11px}
+.home-page .todo-card{display:flex;flex-direction:column}
+.home-page .todo-card>button{flex:1;min-height:0;padding:6px 2px}
+.home-page .todo-card>button i{width:30px;height:30px;flex:none}
+.home-page .todo-card>button b{font-size:12px}
+.home-page .todo-card>button small{font-size:11px;margin-top:1px}
+.home-page .dashboard-alert-table{flex:1;min-height:0;overflow:hidden}
+.home-page .alert-card table{min-width:0;table-layout:fixed;width:100%}
+.home-page .alert-card th,.home-page .alert-card td{height:32px;padding:4px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:20px}
+.home-page .alert-card th{height:28px;padding:4px 9px;background:#f5f7fa}
+.home-page .alert-card th:nth-child(1){width:24%}
+.home-page .alert-card th:nth-child(2){width:20%}
+.home-page .alert-card th:nth-child(3){width:29%}
+.home-page .alert-card th:nth-child(4){width:14%}
+.home-page .alert-card th:nth-child(5){width:13%;border-right:0}
+.home-page .alert-card td>.link{display:block;max-width:100%;min-height:0;overflow:hidden;text-overflow:ellipsis;line-height:20px;text-align:left}
+.home-page .alert-card td:nth-child(4){font-variant-numeric:tabular-nums}
+.home-page .alert-card .dashboard-alert-empty td{text-align:center;color:var(--muted)}
+.home-page .dashboard-alert-pagination{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;padding-top:8px;border-top:1px solid var(--soft-line)}
+.home-page .dashboard-alert-pagination>span{font-size:11px;color:var(--muted);white-space:nowrap}
+.home-page .dashboard-alert-pagination>div{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.home-page .dashboard-alert-pagination button{height:28px;min-height:28px;padding:3px 8px}
+.home-page [data-alert-position]{min-width:70px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums}
+.home-page .quick-card>div{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.home-page .quick-card>div button{height:auto;min-height:0;padding:8px 12px;gap:9px}
+.home-page .quick-card>div i{flex:none}
+@media(max-width:1100px){
+  .home-page{padding:12px;gap:10px}
+  .home-page .metric-grid{gap:8px}
+  .home-page .metric-grid article{padding:9px 10px}
+  .home-page .metric-grid strong{font-size:18px}
+  .home-page .dashboard-grid,.home-page .dashboard-grid.lower{grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:10px}
+  .home-page .dashboard-grid>article{padding:10px}
+  .home-page .dashboard-alert-pagination{gap:4px}
+  .home-page .dashboard-alert-pagination button{padding:3px 6px}
+  .home-page .quick-card>div button{padding:7px;gap:6px}
+}
+@media(max-height:650px) and (min-width:901px){
+  .home-page{gap:8px;padding:10px 14px}
+  .home-page .home-heading{min-height:32px}
+  .home-page .metric-grid article{padding:7px 12px}
+  .home-page .metric-grid strong{font-size:19px;margin:3px 0 2px}
+  .home-page .dashboard-grid>article{padding:9px 12px}
+  .home-page .dashboard-grid article>header{margin-bottom:7px}
+  .home-page .todo-card>button{padding:4px 2px}
+}
+@media(max-width:900px),(max-height:500px){
+  #workspace:has(> .home-page){overflow:auto}
+  .home-page{height:auto;min-height:100%;grid-template-rows:auto auto auto auto}
+  .home-page .home-heading{flex-wrap:wrap}
+  .home-page .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-page .dashboard-grid,.home-page .dashboard-grid.lower{grid-template-columns:1fr}
+  .home-page .chart-card{height:230px}
+  .home-page .todo-card{min-height:210px}
+  .home-page .alert-card{height:300px}
+  .home-page .quick-card{min-height:190px}
+}
+@media(max-width:480px){
+  .home-page .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-page .dashboard-alert-pagination{flex-wrap:wrap;justify-content:center}
+  .home-page .dashboard-alert-pagination>span{width:100%;text-align:center}
+  .home-page .alert-card th,.home-page .alert-card td{padding-left:4px;padding-right:4px;font-size:11px}
+  .home-page .alert-card .state{font-size:10px;padding:0 2px}
+}

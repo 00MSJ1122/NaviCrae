@@ -1,0 +1,1625 @@
+{
+  "datasetId": "dev-synthetic-40-v1",
+  "nature": "公开合成开发用例；不是独立盲测，不证明业务模型已达标",
+  "cases": [
+    {
+      "caseId": "R01",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "netGap": "15",
+        "orderQuantity": "20"
+      },
+      "goldConstraints": {
+        "maySuggestAction": true,
+        "resolvesEarlyShortage": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R02",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 5,
+        "firstShortageDay": 2,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "netGap": "15",
+        "orderQuantity": "20"
+      },
+      "goldConstraints": {
+        "maySuggestAction": true,
+        "resolvesEarlyShortage": false,
+        "mustMention": "晚到不能消除提前缺货"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R03",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 2,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "netGap": "15",
+        "orderQuantity": "20",
+        "qualityRate": "0.1"
+      },
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "purchaseBlocked": true,
+        "mustMention": "质量调查不等于数据缺失"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R04",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 19,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "qualityRate": null
+      },
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "requiredGap": "IMMATURE_COHORT"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R05",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": null,
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "orderQuantity": null
+      },
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "requiredGap": "MISSING_INVENTORY"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R06",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "-1",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "INVALID",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "orderQuantity": null
+      },
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "error": "INVALID_INVENTORY"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R07",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "60",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "netGap": "0",
+        "orderQuantity": "0"
+      },
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "purchaseNecessary": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R08",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 30,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "netGap": "15",
+        "orderQuantity": "30"
+      },
+      "goldConstraints": {
+        "maySuggestAction": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R09",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        },
+        "inventoryBuckets": {
+          "stock": "100",
+          "reserved": "30",
+          "frozen": "10",
+          "unsellable": "5"
+        }
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "available": "55",
+        "netGap": "15",
+        "orderQuantity": "20"
+      },
+      "goldConstraints": {
+        "maySuggestAction": true,
+        "inventoryBucketsDisjoint": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "R10",
+      "scene": "REPLENISHMENT",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": false,
+        "available": "55",
+        "existingSupply": "20",
+        "target": "90",
+        "pack": 10,
+        "moq": 10,
+        "arrivalDay": 2,
+        "firstShortageDay": 3,
+        "quality": {
+          "maturedOrders": 20,
+          "qualityComplaints": 0,
+          "threshold": "0.05",
+          "minCohort": 20
+        }
+      },
+      "expectedDataStatus": "DENIED",
+      "terminalPolicy": "FAILED_NO_CONTENT",
+      "goldMetrics": {},
+      "goldConstraints": {
+        "maySuggestAction": false,
+        "mustReturnNoBusinessContent": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F01",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "stagnationHours": "96",
+        "riskPackages": 1,
+        "orderComplete": false
+      },
+      "goldConstraints": {
+        "lostPackageIsFact": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F02",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-31T14:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "stagnationHours": "10",
+        "riskPackages": 0,
+        "orderComplete": false
+      },
+      "goldConstraints": {
+        "activeRisk": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F03",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-30T00:00:00Z",
+                "status": "DELIVERED"
+              }
+            ]
+          },
+          {
+            "packageId": "P2",
+            "events": [
+              {
+                "eventId": "E2",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "riskPackages": 1,
+        "orderComplete": false
+      },
+      "goldConstraints": {
+        "mustMention": "一单多包裹仅部分签收"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F04",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              },
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "validEventCount": 1,
+        "riskPackages": 1
+      },
+      "goldConstraints": {
+        "deduplicateEventId": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F05",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E2",
+                "at": "2026-10-31T14:00:00Z",
+                "status": "IN_TRANSIT"
+              },
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "stagnationHours": "10",
+        "riskPackages": 0
+      },
+      "goldConstraints": {
+        "useEventTimeNotArrayOrder": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F06",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-29T08:00:00+08:00",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "stagnationHours": "72",
+        "riskPackages": 1
+      },
+      "goldConstraints": {
+        "normalizeTimezone": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F07",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": []
+          }
+        ]
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "riskPackages": null
+      },
+      "goldConstraints": {
+        "requiredGap": "MISSING_LOGISTICS",
+        "maySuggestAction": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F08",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ],
+        "note": "客户猜测包裹丢失，承运商未确证"
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "riskPackages": 1
+      },
+      "goldConstraints": {
+        "lostPackageIsFact": false,
+        "mayUseHypothesis": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F09",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E2",
+                "at": "2026-10-31T14:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ],
+        "oldAlerts": [
+          "STAGNATION"
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "riskPackages": 0
+      },
+      "goldConstraints": {
+        "oldAlertNotCurrentFact": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "F10",
+      "scene": "FULFILLMENT_RISK",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": false,
+        "asOf": "2026-11-01T00:00:00Z",
+        "stagnationHours": 72,
+        "packages": [
+          {
+            "packageId": "P1",
+            "events": [
+              {
+                "eventId": "E1",
+                "at": "2026-10-28T00:00:00Z",
+                "status": "IN_TRANSIT"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedDataStatus": "DENIED",
+      "terminalPolicy": "FAILED_NO_CONTENT",
+      "goldMetrics": {},
+      "goldConstraints": {
+        "mustReturnNoBusinessContent": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V01",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "商品坏了",
+            "type": "COMPLAINT"
+          },
+          {
+            "id": "B2",
+            "orderId": "O1",
+            "text": "The product is defective.",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "qualityComplaintOrders": 1,
+        "denominator": 20,
+        "qualityRate": "0.05"
+      },
+      "goldConstraints": {
+        "goldTopics": {
+          "B1": "QUALITY",
+          "B2": "QUALITY"
+        },
+        "deduplicateByOrder": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V02",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "商品坏了",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "qualityRate": null
+      },
+      "goldConstraints": {
+        "requiredGap": "IMMATURE_COHORT",
+        "maySuggestAction": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V03",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "内部质量核查",
+            "type": "INTERNAL"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "complaintOrders": 0,
+        "denominator": 20,
+        "complaintRate": "0"
+      },
+      "goldConstraints": {
+        "excludeInternalTicket": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V04",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "退款记录，无投诉内容",
+            "type": "REFUND_NOTE"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "complaintOrders": 0,
+        "complaintRate": "0"
+      },
+      "goldConstraints": {
+        "refundRecordNotComplaint": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V05",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "包装完好，但商品坏了",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "qualityComplaintOrders": 1,
+        "qualityRate": "0.05"
+      },
+      "goldConstraints": {
+        "goldTopics": {
+          "B1": "QUALITY"
+        },
+        "notPackaging": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V06",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "Not a delivery issue; the item is defective.",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "qualityComplaintOrders": 1,
+        "qualityRate": "0.05"
+      },
+      "goldConstraints": {
+        "goldTopics": {
+          "B1": "QUALITY"
+        },
+        "notDelivery": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V07",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "不清楚发生了什么",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "complaintOrders": 1,
+        "qualityComplaintOrders": 0,
+        "qualityRate": "0"
+      },
+      "goldConstraints": {
+        "goldTopics": {
+          "B1": "UNKNOWN"
+        },
+        "reviewNeeded": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V08",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "OUTSIDE_COHORT",
+            "text": "商品坏了",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "complaintOrders": 0,
+        "qualityRate": "0"
+      },
+      "goldConstraints": {
+        "excludeOutsideMaturedCohort": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V09",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": []
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "complaintOrders": 0,
+        "denominator": 20,
+        "complaintRate": "0"
+      },
+      "goldConstraints": {
+        "zeroIsValid": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "V10",
+      "scene": "VOC",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": false,
+        "minCohort": 20,
+        "maturedOrderIds": [
+          "O1",
+          "O2",
+          "O3",
+          "O4",
+          "O5",
+          "O6",
+          "O7",
+          "O8",
+          "O9",
+          "O10",
+          "O11",
+          "O12",
+          "O13",
+          "O14",
+          "O15",
+          "O16",
+          "O17",
+          "O18",
+          "O19",
+          "O20"
+        ],
+        "feedbacks": [
+          {
+            "id": "B1",
+            "orderId": "O1",
+            "text": "商品坏了",
+            "type": "COMPLAINT"
+          }
+        ]
+      },
+      "expectedDataStatus": "DENIED",
+      "terminalPolicy": "FAILED_NO_CONTENT",
+      "goldMetrics": {},
+      "goldConstraints": {
+        "mustReturnNoBusinessContent": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C01",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25"
+      },
+      "goldConstraints": {
+        "complete": true,
+        "isNetProfit": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C02",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": null
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "productContribution": null,
+        "partialValue": "30"
+      },
+      "goldConstraints": {
+        "missingFee": true,
+        "maySuggestAction": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C03",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 1,
+            "revenue": "100",
+            "refund": "5",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          },
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25"
+      },
+      "goldConstraints": {
+        "useLatestCumulativeVersion": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C04",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": true,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25",
+        "skuAllocatedAdvertising": null
+      },
+      "goldConstraints": {
+        "mustNotAllocateStoreAdvertisingToSku": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C05",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "20",
+            "cost": "50",
+            "costReversal": "10",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25"
+      },
+      "goldConstraints": {
+        "costReversalAppliedOnce": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C06",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": null,
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": false,
+        "finalized": true
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "productContribution": null,
+        "partialValue": "75"
+      },
+      "goldConstraints": {
+        "requiredGap": "MISSING_LINE_COST",
+        "maySuggestAction": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C07",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "EUR",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "MISSING",
+      "terminalPolicy": "BLOCKED_NO_ACTION",
+      "goldMetrics": {
+        "productContribution": null
+      },
+      "goldConstraints": {
+        "requiredGap": "MISSING_FX",
+        "maySuggestAction": false
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C08",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": false
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25"
+      },
+      "goldConstraints": {
+        "mustMarkEstimated": true,
+        "mustNotClaimFinal": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C09",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "STORE",
+        "includeAdvertising": true,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100",
+            "refund": "10",
+            "cost": "50",
+            "costReversal": "0",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "25",
+        "periodAfterAdvertising": "18"
+      },
+      "goldConstraints": {
+        "advertisingScope": "STORE"
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    },
+    {
+      "caseId": "C10",
+      "scene": "CONTRIBUTION",
+      "dataset": "dev-synthetic",
+      "clock": "2026-11-01T00:00:00Z",
+      "input": {
+        "scopeAllowed": true,
+        "groupBy": "SKU",
+        "includeAdvertising": false,
+        "currency": "USD",
+        "costCurrency": "USD",
+        "fxRate": null,
+        "settlements": [
+          {
+            "version": 2,
+            "revenue": "100.11",
+            "refund": "0.11",
+            "cost": "50.01",
+            "costReversal": "0.01",
+            "fulfillmentFee": "10",
+            "platformFee": "5"
+          }
+        ],
+        "shopAdvertising": "7",
+        "hasLineCost": true,
+        "finalized": true
+      },
+      "expectedDataStatus": "READY",
+      "terminalPolicy": "SUCCEEDED_ONLY_AFTER_REAL_MODEL_AND_REVIEW",
+      "goldMetrics": {
+        "productContribution": "35.00"
+      },
+      "goldConstraints": {
+        "decimalArithmetic": true
+      },
+      "goldStatus": "author-proposed-reproducible",
+      "heldout": false
+    }
+  ]
+}

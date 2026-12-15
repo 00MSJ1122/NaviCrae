@@ -1,0 +1,62 @@
+{
+  "runtimeVersion": "2.3",
+  "contractVersion": "2.0-cx-draft",
+  "planVersion": 1,
+  "plan": {
+    "kind": "PLAN_DRAFT",
+    "primaryScenario": "CX_KNOWLEDGE",
+    "auxiliaryScenarios": [],
+    "nodes": [
+      {
+        "nodeKey": "cx-domain",
+        "agentId": "A09",
+        "taskType": "DOMAIN",
+        "mode": "DIRECT",
+        "dependsOn": [],
+        "required": true
+      },
+      {
+        "nodeKey": "cx-review",
+        "agentId": "A08",
+        "taskType": "REVIEW",
+        "mode": "DIRECT",
+        "dependsOn": [
+          "cx-domain"
+        ],
+        "required": true
+      }
+    ],
+    "uncoveredGoals": [],
+    "summary": "MVP固定A09解释与A08审校，不调用规划角色。",
+    "parameterSuggestions": [],
+    "windowSuggestion": null,
+    "asOfSuggestion": null,
+    "extractionEvidence": []
+  },
+  "budget": {
+    "logicalUsed": 0,
+    "physicalUsed": 0,
+    "toolUsed": 0,
+    "reservedRequiredSuffix": 1,
+    "costCap": "0.20",
+    "knownSpent": "0",
+    "reservedWorstCost": "0",
+    "uncertainHold": "0",
+    "currency": "USD"
+  },
+  "callLedger": {},
+  "sharedSteps": {},
+  "retrievalSlots": {},
+  "correction": {
+    "used": false,
+    "kind": null,
+    "reportRevision": 0,
+    "claimedByTaskId": null
+  },
+  "review": {
+    "candidateDigest": null,
+    "decision": null,
+    "outcomeRef": null
+  },
+  "phase": "ANALYSIS"
+}

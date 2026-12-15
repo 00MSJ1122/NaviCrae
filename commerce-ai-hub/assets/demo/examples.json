@@ -1,0 +1,198 @@
+{
+  "derivedFrom": "evals/mvp_cases.json",
+  "sourceHash": "5e378ed52a0b56137eaa794e10d7341d149f431006bd037ef45ad1f7038df168",
+  "examples": [
+    {
+      "sampleId": "D01",
+      "label": "客服答疑",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "KNOWLEDGE_QA",
+          "purpose": "GENERAL_GUIDANCE",
+          "question": "如何保养这个合成商品？",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_DEVICE",
+          "subjectOrderId": null,
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    },
+    {
+      "sampleId": "D04",
+      "label": "签收30日",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "RETURN_GUIDANCE",
+          "purpose": "ORDER_ASSESSMENT",
+          "question": "请按合成政策解释订单条件与材料",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_DEVICE",
+          "subjectOrderId": "SYN-ORDER-30",
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    },
+    {
+      "sampleId": "D05",
+      "label": "签收31日",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "RETURN_GUIDANCE",
+          "purpose": "ORDER_ASSESSMENT",
+          "question": "请按合成政策解释订单条件与材料",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_DEVICE",
+          "subjectOrderId": "SYN-ORDER-31",
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    },
+    {
+      "sampleId": "D06",
+      "label": "缺签收",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "RETURN_GUIDANCE",
+          "purpose": "ORDER_ASSESSMENT",
+          "question": "请按合成政策解释订单条件与材料",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_DEVICE",
+          "subjectOrderId": "SYN-ORDER-MISSING",
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    },
+    {
+      "sampleId": "D09",
+      "label": "高风险清单",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "COMPLIANCE_CHECK",
+          "purpose": "CHECKLIST_REVIEW",
+          "question": "核对高风险类别的材料与需要专员确认的项目",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_HIGH_RISK",
+          "subjectOrderId": null,
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    },
+    {
+      "sampleId": "D10",
+      "label": "资料到期",
+      "tenantId": "DEMO_TA",
+      "environment": "sandbox",
+      "storeIds": [
+        "SA"
+      ],
+      "request": {
+        "scenario": "CX_KNOWLEDGE",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-12T00:00:00Z"
+        },
+        "asOf": "2026-11-12T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [],
+        "parameters": {
+          "intent": "COMPLIANCE_CHECK",
+          "purpose": "CHECKLIST_REVIEW",
+          "question": "这个类别有哪些可用核查依据？",
+          "marketplace": "SYNTHETIC_MARKET",
+          "jurisdictionCountry": "US",
+          "jurisdictionRegion": null,
+          "productCategory": "SYN_EXPIRED",
+          "subjectOrderId": null,
+          "language": "zh-CN",
+          "audience": "INTERNAL_ONLY"
+        }
+      }
+    }
+  ]
+}

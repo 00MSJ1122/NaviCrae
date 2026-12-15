@@ -1,0 +1,889 @@
+{
+  "schemaVersion": "1.1",
+  "valid": [
+    {
+      "name": "first-planning-binding",
+      "schema": "contracts",
+      "definition": "PlanningBinding",
+      "value": {
+        "analysisId": "00000000000000000000000001",
+        "taskId": "00000000000000000000000002",
+        "planVersion": 1,
+        "attempt": 1,
+        "leaseToken": "lease-example",
+        "scope": {
+          "tenantId": "TA",
+          "environment": "test",
+          "actorId": "UA",
+          "scopeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorizationEpoch": 1,
+          "storeIds": [
+            "SA"
+          ],
+          "warehouseIds": [
+            "WA"
+          ],
+          "skuIds": [
+            "SKU-A"
+          ]
+        },
+        "capabilityReleaseId": "cap-dev-1",
+        "deadlineAt": "2026-11-01T00:02:00Z",
+        "budgetId": "budget-1",
+        "bindingPhase": "PLANNING",
+        "agentId": "A01"
+      }
+    },
+    {
+      "name": "analysis-binding",
+      "schema": "contracts",
+      "definition": "TaskBinding",
+      "value": {
+        "analysisId": "00000000000000000000000001",
+        "taskId": "00000000000000000000000002",
+        "planVersion": 1,
+        "attempt": 1,
+        "leaseToken": "lease-example",
+        "scope": {
+          "tenantId": "TA",
+          "environment": "test",
+          "actorId": "UA",
+          "scopeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorizationEpoch": 1,
+          "storeIds": [
+            "SA"
+          ],
+          "warehouseIds": [
+            "WA"
+          ],
+          "skuIds": [
+            "SKU-A"
+          ]
+        },
+        "capabilityReleaseId": "cap-dev-1",
+        "deadlineAt": "2026-11-01T00:02:00Z",
+        "budgetId": "budget-1",
+        "bindingPhase": "ANALYSIS",
+        "agentId": "A03",
+        "snapshotRef": {
+          "snapshotId": "00000000000000000000000004",
+          "manifestHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "name": "scenario-input",
+      "schema": "contracts",
+      "definition": "ScenarioInput",
+      "value": {
+        "scenario": "REPLENISHMENT",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-01T00:00:00Z"
+        },
+        "asOf": "2026-11-01T00:00:00Z",
+        "currency": "USD",
+        "businessTimezone": "UTC",
+        "skuIds": [
+          "SKU-A"
+        ],
+        "parameters": {
+          "horizonDays": 7,
+          "safetyDays": 2,
+          "baselineDays": 30,
+          "groupBy": "SKU"
+        }
+      }
+    },
+    {
+      "name": "template-plan",
+      "schema": "contracts",
+      "definition": "PlanDraft",
+      "value": {
+        "kind": "PLAN_DRAFT",
+        "primaryScenario": "REPLENISHMENT",
+        "auxiliaryScenarios": [],
+        "nodes": [
+          {
+            "nodeKey": "domain-replenishment",
+            "agentId": "A03",
+            "taskType": "DOMAIN",
+            "mode": "DIRECT",
+            "dependsOn": [],
+            "required": true
+          },
+          {
+            "nodeKey": "review",
+            "agentId": "A08",
+            "taskType": "REVIEW",
+            "mode": "DIRECT",
+            "dependsOn": [
+              "domain-replenishment"
+            ],
+            "required": true
+          }
+        ],
+        "uncoveredGoals": [],
+        "summary": "明确场景由程序模板产生计划，不调用A01。",
+        "parameterSuggestions": [],
+        "windowSuggestion": null,
+        "asOfSuggestion": null,
+        "extractionEvidence": []
+      }
+    },
+    {
+      "name": "voc-leaf-labels",
+      "schema": "contracts",
+      "definition": "VocLabels",
+      "value": {
+        "kind": "VOC_LABELS",
+        "items": [
+          {
+            "feedbackId": "FB1",
+            "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "topic": "QUALITY",
+            "spans": [
+              {
+                "start": 0,
+                "end": 4,
+                "text": "商品坏了"
+              }
+            ],
+            "reviewReason": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "domain-explanation",
+      "schema": "contracts",
+      "definition": "DomainExplanation",
+      "value": {
+        "kind": "DOMAIN_EXPLANATION",
+        "summary": "补货量与到货前风险需分开说明。",
+        "findings": [
+          {
+            "kind": "METRIC",
+            "claimId": "claim-1",
+            "metricRef": "replenishment.orderQuantity",
+            "evidenceIds": [
+              "00000000000000000000000003"
+            ],
+            "renderStyle": "VALUE"
+          }
+        ],
+        "hypotheses": [],
+        "limitations": [
+          "预计到货不是已收货。"
+        ],
+        "comparisonRefs": [],
+        "recommendationNotes": [
+          "仅作为采购草稿候选内容，仍需人工确认和独立审批。"
+        ]
+      }
+    },
+    {
+      "name": "domain-result",
+      "schema": "contracts",
+      "definition": "DomainResult",
+      "value": {
+        "kind": "DOMAIN_RESULT",
+        "scenario": "REPLENISHMENT",
+        "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "snapshotRef": {
+          "snapshotId": "00000000000000000000000004",
+          "manifestHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "dataStatus": "READY",
+        "metrics": [
+          {
+            "metricRef": "replenishment.orderQuantity",
+            "metricCode": "replenishment.orderQuantity",
+            "value": "20",
+            "unit": "UNIT",
+            "window": {
+              "from": "2026-10-01T00:00:00Z",
+              "to": "2026-11-01T00:00:00Z"
+            },
+            "grouping": {
+              "storeId": "SA",
+              "skuId": "SKU-A",
+              "warehouseId": "WA"
+            },
+            "status": "COMPLETE",
+            "ruleVersion": "supply-fixture-v1",
+            "evidenceIds": [
+              "00000000000000000000000003"
+            ]
+          }
+        ],
+        "explanation": {
+          "kind": "DOMAIN_EXPLANATION",
+          "summary": "补货量与到货前风险需分开说明。",
+          "findings": [
+            {
+              "kind": "METRIC",
+              "claimId": "claim-1",
+              "metricRef": "replenishment.orderQuantity",
+              "evidenceIds": [
+                "00000000000000000000000003"
+              ],
+              "renderStyle": "VALUE"
+            }
+          ],
+          "hypotheses": [],
+          "limitations": [
+            "预计到货不是已收货。"
+          ],
+          "comparisonRefs": [],
+          "recommendationNotes": [
+            "仅作为采购草稿候选内容，仍需人工确认和独立审批。"
+          ]
+        },
+        "semanticStatus": "VALIDATED",
+        "requiredGaps": [],
+        "evidenceIds": [
+          "00000000000000000000000003"
+        ]
+      }
+    },
+    {
+      "name": "report-candidate-host-wrap",
+      "schema": "contracts",
+      "definition": "ReportCandidate",
+      "value": {
+        "kind": "REPORT_CANDIDATE",
+        "candidateId": "00000000000000000000000005",
+        "planVersion": 1,
+        "reportRevision": 0,
+        "candidateDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceDomainResultIds": [
+          "00000000000000000000000006"
+        ],
+        "draft": {
+          "kind": "REPORT_DRAFT",
+          "summary": "有依据的补货报告候选。",
+          "findings": [
+            {
+              "kind": "METRIC",
+              "claimId": "claim-1",
+              "metricRef": "replenishment.orderQuantity",
+              "evidenceIds": [
+                "00000000000000000000000003"
+              ],
+              "renderStyle": "VALUE"
+            }
+          ],
+          "hypotheses": [],
+          "limitations": [],
+          "recommendationNotes": []
+        }
+      }
+    },
+    {
+      "name": "review-host-wrap",
+      "schema": "contracts",
+      "definition": "ReviewOutcome",
+      "value": {
+        "kind": "REVIEW_OUTCOME",
+        "candidateId": "00000000000000000000000005",
+        "candidateDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "planVersion": 1,
+        "reportRevision": 0,
+        "review": {
+          "kind": "REVIEW_DRAFT",
+          "decision": "PASS",
+          "issues": [],
+          "summary": "关键事实与限制获得支持。"
+        }
+      }
+    },
+    {
+      "name": "model-final",
+      "schema": "contracts",
+      "definition": "ModelEnvelope",
+      "value": {
+        "kind": "FINAL",
+        "output": {
+          "kind": "DOMAIN_EXPLANATION",
+          "summary": "补货量与到货前风险需分开说明。",
+          "findings": [
+            {
+              "kind": "METRIC",
+              "claimId": "claim-1",
+              "metricRef": "replenishment.orderQuantity",
+              "evidenceIds": [
+                "00000000000000000000000003"
+              ],
+              "renderStyle": "VALUE"
+            }
+          ],
+          "hypotheses": [],
+          "limitations": [
+            "预计到货不是已收货。"
+          ],
+          "comparisonRefs": [],
+          "recommendationNotes": [
+            "仅作为采购草稿候选内容，仍需人工确认和独立审批。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "fc-metrics",
+      "schema": "tools",
+      "definition": "read_metrics",
+      "value": {
+        "metricCodes": [
+          "replenishment.orderQuantity"
+        ]
+      }
+    },
+    {
+      "name": "retrieval-composite",
+      "schema": "tools",
+      "definition": "agentic_retrieve",
+      "value": {
+        "plan": {
+          "requirementId": "POLICY-1",
+          "paths": [
+            {
+              "kind": "KNOWLEDGE",
+              "query": "补货质量调查政策",
+              "topK": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sql-approved-metric",
+      "schema": "contracts",
+      "definition": "SqlPlan",
+      "value": {
+        "mode": "APPROVED_METRIC",
+        "metricCode": "contribution.product",
+        "ruleVersion": "contribution-fixture-v1",
+        "parameters": {
+          "skuId": "SKU-A",
+          "storeId": "SA"
+        }
+      }
+    },
+    {
+      "name": "graph-plan",
+      "schema": "contracts",
+      "definition": "GraphPlan",
+      "value": {
+        "startLabel": "ORDER",
+        "canonicalId": "ORDER-1",
+        "relations": [
+          "ORDER_SHIPMENT"
+        ],
+        "direction": "OUT",
+        "maxHops": 1,
+        "limit": 10
+      }
+    },
+    {
+      "name": "empty-runtime",
+      "schema": "runtime",
+      "definition": null,
+      "value": {
+        "runtimeVersion": "2.3",
+        "contractVersion": "1.1",
+        "planVersion": 1,
+        "plan": {
+          "kind": "PLAN_DRAFT",
+          "primaryScenario": "REPLENISHMENT",
+          "auxiliaryScenarios": [],
+          "nodes": [
+            {
+              "nodeKey": "domain-replenishment",
+              "agentId": "A03",
+              "taskType": "DOMAIN",
+              "mode": "DIRECT",
+              "dependsOn": [],
+              "required": true
+            },
+            {
+              "nodeKey": "review",
+              "agentId": "A08",
+              "taskType": "REVIEW",
+              "mode": "DIRECT",
+              "dependsOn": [
+                "domain-replenishment"
+              ],
+              "required": true
+            }
+          ],
+          "uncoveredGoals": [],
+          "summary": "明确场景由程序模板产生计划，不调用A01。",
+          "parameterSuggestions": [],
+          "windowSuggestion": null,
+          "asOfSuggestion": null,
+          "extractionEvidence": []
+        },
+        "budget": {
+          "logicalUsed": 0,
+          "physicalUsed": 0,
+          "toolUsed": 0,
+          "reservedRequiredSuffix": 1,
+          "costCap": "1.00",
+          "knownSpent": "0",
+          "reservedWorstCost": "0",
+          "uncertainHold": "0",
+          "currency": "USD"
+        },
+        "callLedger": {},
+        "sharedSteps": {},
+        "retrievalSlots": {},
+        "correction": {
+          "used": false,
+          "kind": null,
+          "reportRevision": 0,
+          "claimedByTaskId": null
+        },
+        "review": {
+          "candidateDigest": null,
+          "decision": null,
+          "outcomeRef": null
+        },
+        "phase": "ANALYSIS"
+      }
+    },
+    {
+      "name": "planning-runtime-before-plan",
+      "schema": "runtime",
+      "definition": null,
+      "value": {
+        "runtimeVersion": "2.3",
+        "contractVersion": "1.1",
+        "planVersion": 1,
+        "plan": null,
+        "budget": {
+          "logicalUsed": 0,
+          "physicalUsed": 0,
+          "toolUsed": 0,
+          "reservedRequiredSuffix": 1,
+          "costCap": "1.00",
+          "knownSpent": "0",
+          "reservedWorstCost": "0",
+          "uncertainHold": "0",
+          "currency": "USD"
+        },
+        "callLedger": {},
+        "sharedSteps": {},
+        "retrievalSlots": {},
+        "correction": {
+          "used": false,
+          "kind": null,
+          "reportRevision": 0,
+          "claimedByTaskId": null
+        },
+        "review": {
+          "candidateDigest": null,
+          "decision": null,
+          "outcomeRef": null
+        },
+        "phase": "PLANNING"
+      }
+    },
+    {
+      "name": "planning-natural-input",
+      "schema": "contracts",
+      "definition": "PlanningInput",
+      "value": {
+        "requestKind": "NATURAL_QUESTION",
+        "question": "未来30天SKU-A是否需要补货",
+        "clockAt": "2026-11-01T00:00:00Z",
+        "businessTimezone": "UTC",
+        "currentWindow": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-01T00:00:00Z"
+        },
+        "allowedScenarios": [
+          "REPLENISHMENT"
+        ],
+        "defaultPolicyRef": "question-defaults-v1"
+      }
+    },
+    {
+      "name": "non-default-30-days",
+      "schema": "contracts",
+      "definition": "PlanDraft",
+      "value": {
+        "kind": "PLAN_DRAFT",
+        "primaryScenario": "REPLENISHMENT",
+        "auxiliaryScenarios": [],
+        "nodes": [
+          {
+            "nodeKey": "domain-replenishment",
+            "agentId": "A03",
+            "taskType": "DOMAIN",
+            "mode": "DIRECT",
+            "dependsOn": [],
+            "required": true
+          },
+          {
+            "nodeKey": "review",
+            "agentId": "A08",
+            "taskType": "REVIEW",
+            "mode": "DIRECT",
+            "dependsOn": [
+              "domain-replenishment"
+            ],
+            "required": true
+          }
+        ],
+        "uncoveredGoals": [],
+        "summary": "明确场景由程序模板产生计划，不调用A01。",
+        "parameterSuggestions": [
+          {
+            "scenario": "REPLENISHMENT",
+            "parameters": {
+              "horizonDays": 30
+            }
+          }
+        ],
+        "windowSuggestion": null,
+        "asOfSuggestion": null,
+        "extractionEvidence": [
+          {
+            "fieldPath": "parameterSuggestions[0].parameters.horizonDays",
+            "sourceText": "未来30天"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unsupported-goal",
+      "schema": "contracts",
+      "definition": "PlanningOutcome",
+      "value": {
+        "kind": "PLANNING_REJECTED",
+        "reason": "UNSUPPORTED",
+        "summary": "请求自动退款不在分析与动作范围内。",
+        "unresolvedFields": [],
+        "uncoveredGoals": [
+          "自动退款"
+        ]
+      }
+    },
+    {
+      "name": "decimal-metric",
+      "schema": "contracts",
+      "definition": "Metric",
+      "value": {
+        "metricRef": "replenishment.orderQuantity",
+        "metricCode": "replenishment.orderQuantity",
+        "value": "20.50",
+        "unit": "UNIT",
+        "window": {
+          "from": "2026-10-01T00:00:00Z",
+          "to": "2026-11-01T00:00:00Z"
+        },
+        "grouping": {
+          "storeId": "SA",
+          "skuId": "SKU-A",
+          "warehouseId": "WA"
+        },
+        "status": "COMPLETE",
+        "ruleVersion": "supply-fixture-v1",
+        "evidenceIds": [
+          "00000000000000000000000003"
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "tool-snapshot-override",
+      "schema": "tools",
+      "definition": "read_metrics",
+      "value": {
+        "metricCodes": [
+          "x"
+        ],
+        "snapshotId": "00000000000000000000000004"
+      },
+      "expected": "SCHEMA_EXTRA_FIELD"
+    },
+    {
+      "name": "planning-other-role",
+      "schema": "contracts",
+      "definition": "PlanningBinding",
+      "value": {
+        "analysisId": "00000000000000000000000001",
+        "taskId": "00000000000000000000000002",
+        "planVersion": 1,
+        "attempt": 1,
+        "leaseToken": "lease-example",
+        "scope": {
+          "tenantId": "TA",
+          "environment": "test",
+          "actorId": "UA",
+          "scopeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorizationEpoch": 1,
+          "storeIds": [
+            "SA"
+          ],
+          "warehouseIds": [
+            "WA"
+          ],
+          "skuIds": [
+            "SKU-A"
+          ]
+        },
+        "capabilityReleaseId": "cap-dev-1",
+        "deadlineAt": "2026-11-01T00:02:00Z",
+        "budgetId": "budget-1",
+        "bindingPhase": "PLANNING",
+        "agentId": "A03"
+      },
+      "expected": "SCHEMA_CONST"
+    },
+    {
+      "name": "analysis-without-snapshot",
+      "schema": "contracts",
+      "definition": "TaskBinding",
+      "value": {
+        "analysisId": "00000000000000000000000001",
+        "taskId": "00000000000000000000000002",
+        "planVersion": 1,
+        "attempt": 1,
+        "leaseToken": "lease-example",
+        "scope": {
+          "tenantId": "TA",
+          "environment": "test",
+          "actorId": "UA",
+          "scopeHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorizationEpoch": 1,
+          "storeIds": [
+            "SA"
+          ],
+          "warehouseIds": [
+            "WA"
+          ],
+          "skuIds": [
+            "SKU-A"
+          ]
+        },
+        "capabilityReleaseId": "cap-dev-1",
+        "deadlineAt": "2026-11-01T00:02:00Z",
+        "budgetId": "budget-1",
+        "bindingPhase": "ANALYSIS",
+        "agentId": "A03"
+      },
+      "expected": "SCHEMA_REQUIRED"
+    },
+    {
+      "name": "metric-claim-model-amount",
+      "schema": "contracts",
+      "definition": "MetricClaim",
+      "value": {
+        "kind": "METRIC",
+        "claimId": "claim-1",
+        "metricRef": "replenishment.orderQuantity",
+        "evidenceIds": [
+          "00000000000000000000000003"
+        ],
+        "renderStyle": "VALUE",
+        "value": "999"
+      },
+      "expected": "SCHEMA_EXTRA_FIELD"
+    },
+    {
+      "name": "two-fc-per-turn",
+      "schema": "contracts",
+      "definition": "ModelEnvelope",
+      "value": {
+        "kind": "TOOLS",
+        "calls": [
+          {
+            "name": "read_metrics",
+            "arguments": {
+              "metricCodes": [
+                "x"
+              ]
+            }
+          },
+          {
+            "name": "read_metrics",
+            "arguments": {
+              "metricCodes": [
+                "y"
+              ]
+            }
+          }
+        ]
+      },
+      "expected": "SCHEMA_MAX_ITEMS"
+    },
+    {
+      "name": "raw-sql-not-supported",
+      "schema": "contracts",
+      "definition": "SqlPlan",
+      "value": {
+        "mode": "RAW",
+        "sql": "SELECT * FROM orders"
+      },
+      "expected": "SCHEMA_VARIANT"
+    },
+    {
+      "name": "planning-runtime-with-active-plan",
+      "schema": "runtime",
+      "definition": null,
+      "value": {
+        "runtimeVersion": "2.3",
+        "contractVersion": "1.1",
+        "planVersion": 1,
+        "plan": {
+          "kind": "PLAN_DRAFT",
+          "primaryScenario": "REPLENISHMENT",
+          "auxiliaryScenarios": [],
+          "nodes": [
+            {
+              "nodeKey": "domain-replenishment",
+              "agentId": "A03",
+              "taskType": "DOMAIN",
+              "mode": "DIRECT",
+              "dependsOn": [],
+              "required": true
+            },
+            {
+              "nodeKey": "review",
+              "agentId": "A08",
+              "taskType": "REVIEW",
+              "mode": "DIRECT",
+              "dependsOn": [
+                "domain-replenishment"
+              ],
+              "required": true
+            }
+          ],
+          "uncoveredGoals": [],
+          "summary": "明确场景由程序模板产生计划，不调用A01。",
+          "parameterSuggestions": [],
+          "windowSuggestion": null,
+          "asOfSuggestion": null,
+          "extractionEvidence": []
+        },
+        "budget": {
+          "logicalUsed": 0,
+          "physicalUsed": 0,
+          "toolUsed": 0,
+          "reservedRequiredSuffix": 1,
+          "costCap": "1.00",
+          "knownSpent": "0",
+          "reservedWorstCost": "0",
+          "uncertainHold": "0",
+          "currency": "USD"
+        },
+        "callLedger": {},
+        "sharedSteps": {},
+        "retrievalSlots": {},
+        "correction": {
+          "used": false,
+          "kind": null,
+          "reportRevision": 0,
+          "claimedByTaskId": null
+        },
+        "review": {
+          "candidateDigest": null,
+          "decision": null,
+          "outcomeRef": null
+        },
+        "phase": "PLANNING"
+      },
+      "expected": "SCHEMA_PHASE"
+    },
+    {
+      "name": "ready-plan-with-uncovered-goal",
+      "schema": "contracts",
+      "definition": "PlanningOutcome",
+      "value": {
+        "kind": "PLAN_OUTCOME",
+        "plan": {
+          "kind": "PLAN_DRAFT",
+          "primaryScenario": "REPLENISHMENT",
+          "auxiliaryScenarios": [],
+          "nodes": [
+            {
+              "nodeKey": "domain-replenishment",
+              "agentId": "A03",
+              "taskType": "DOMAIN",
+              "mode": "DIRECT",
+              "dependsOn": [],
+              "required": true
+            },
+            {
+              "nodeKey": "review",
+              "agentId": "A08",
+              "taskType": "REVIEW",
+              "mode": "DIRECT",
+              "dependsOn": [
+                "domain-replenishment"
+              ],
+              "required": true
+            }
+          ],
+          "uncoveredGoals": [
+            "自动退款"
+          ],
+          "summary": "明确场景由程序模板产生计划，不调用A01。",
+          "parameterSuggestions": [],
+          "windowSuggestion": null,
+          "asOfSuggestion": null,
+          "extractionEvidence": []
+        },
+        "activationReasons": []
+      },
+      "expected": "SCHEMA_GOAL_COVERAGE"
+    }
+  ],
+  "businessValidation": [
+    {
+      "caseId": "BINDING-FORGED",
+      "input": "结构合法的客户端Scope对象",
+      "expectedCode": "UNTRUSTED_BINDING",
+      "assert": "只能由服务器身份结果构造Scope，JSON校验通过不产生授权"
+    },
+    {
+      "caseId": "PLAN-CYCLE",
+      "input": "两个节点dependsOn互相依赖",
+      "expectedCode": "PLAN_CYCLE",
+      "assert": "拒绝计划，不能靠JSON Schema保证无环"
+    },
+    {
+      "caseId": "VOC-SPAN",
+      "input": "span结束位置超出脱敏原文/文本不匹配",
+      "expectedCode": "SPAN_MISMATCH",
+      "assert": "按Unicode码点[start,end)核对原文"
+    },
+    {
+      "caseId": "REVIEW-DIGEST",
+      "input": "旧PASS对应旧candidateDigest",
+      "expectedCode": "REVIEW_TARGET_MISMATCH",
+      "assert": "禁止用于发布新版报告"
+    },
+    {
+      "caseId": "METRIC-NOT-READY",
+      "input": "A02读取尚未生成的指标",
+      "expectedCode": "METRIC_NOT_READY",
+      "assert": "不临时计算近似指标或用SQL绕过"
+    },
+    {
+      "caseId": "PLAN-ROLE-MODE",
+      "input": "A01候选把A04 DOMAIN设为BOUNDED，或A03设为REVIEW",
+      "expectedCode": "PLAN_ROLE_MODE_MISMATCH",
+      "assert": "逐节点按role-catalog允许taskType/mode校验，不以模型候选扩大角色能力"
+    },
+    {
+      "caseId": "TASK-OUTPUT-TYPE",
+      "input": "A03 DOMAIN_EXPLAIN返回结构合法ReviewDraft",
+      "expectedCode": "TASK_OUTPUT_TYPE_MISMATCH",
+      "assert": "先验通用信封，再按taskSchemaRefs核验对应output，不能接受其他角色合法schema"
+    }
+  ]
+}

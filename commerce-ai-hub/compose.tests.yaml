@@ -1,0 +1,20 @@
+services:
+  mysql-test:
+    image: mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+    container_name: commerce-agents-test-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set private root password}
+      MYSQL_DATABASE: commerce_hub_agents
+      MYSQL_USER: cx_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set private app password}
+    ports:
+      - "127.0.0.1:13309:3306"
+    volumes:
+      - agents_tests84:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  agents_tests84:

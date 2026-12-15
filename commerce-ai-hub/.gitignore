@@ -1,0 +1,17 @@
+.venv/
+.cache/
+var/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.superpowers/
+pytest-cache-files-*/
+
+.env.*
+!.env.example
+frontend/replenishment/node_modules/
+
+frontend/replenishment/.test-build/

@@ -1,0 +1,58 @@
+<main class="hub-module reviews-module" aria-labelledby="reviews-title">
+  <header class="module-heading"><div><h1 id="reviews-title">商品评论分析</h1><p>合并各店铺同一 SPU 的评论，由大模型总结问题、顾客建议与商品改进清单。</p></div><span class="module-heading-tag">客服 Agent · 客户声音</span></header>
+  <section class="module-card reviews-list-card" aria-labelledby="reviews-list-title">
+    <div class="module-card-heading"><h2 id="reviews-list-title">SPU 评论列表</h2><span id="reviews-product-count">正在加载…</span></div>
+    <div class="reviews-list-toolbar">
+      <label for="reviews-product-search" class="reviews-search-label">查找商品<input id="reviews-product-search" type="search" placeholder="SPU、商品名或 SKU"></label>
+      <span class="reviews-list-scope">全部授权店铺 · 全部评论</span>
+      <button id="reviews-refresh" type="button">刷新列表</button>
+    </div>
+    <p id="reviews-source-status" class="small muted" role="status">正在自动读取各店铺的商品评论…</p>
+    <p id="reviews-error" class="module-notice error" role="alert" hidden></p>
+    <div id="reviews-table-wrap" class="module-table-wrap reviews-table-wrap" aria-busy="true">
+      <table class="reviews-table" aria-label="按 SPU 汇总的商品评论">
+        <thead><tr><th scope="col">SPU</th><th scope="col">商品</th><th scope="col">覆盖店铺</th><th scope="col">SKU 数</th><th scope="col">评论总数</th><th scope="col">平均星级</th><th scope="col">1–2 星评论</th><th scope="col">操作</th></tr></thead>
+        <tbody id="reviews-products"><tr><td colspan="8" class="reviews-table-empty">正在加载 SPU 评论列表…</td></tr></tbody>
+      </table>
+    </div>
+    <nav id="reviews-product-pager" aria-label="SPU 评论列表分页"></nav>
+  </section>
+  <dialog id="reviews-analysis-dialog" class="reviews-analysis-dialog" aria-labelledby="reviews-product-name" aria-describedby="reviews-product-meta">
+    <header class="reviews-dialog-heading"><div><span class="reviews-dialog-kicker">SPU 评论分析</span><h2 id="reviews-product-name">商品分析</h2><p id="reviews-product-meta" class="small muted"></p></div><button id="reviews-dialog-close" type="button" aria-label="关闭分析弹框" autofocus>关闭</button></header>
+    <div class="reviews-dialog-body">
+      <div id="reviews-analysis-progress" class="reviews-analysis-progress" role="status" hidden><span class="reviews-spinner" aria-hidden="true"></span><div><strong>正在分析商品评论</strong><p>正在整理顾客反馈、主要问题与改进建议，请稍候。</p></div></div>
+      <p id="reviews-analysis-status" class="small muted" role="status"></p>
+      <div id="reviews-analysis-error" class="module-notice error" role="alert" hidden></div>
+      <button id="reviews-analysis-retry" type="button" hidden>重试分析</button>
+      <div id="reviews-report" hidden>
+        <section class="module-card">
+          <div class="module-card-heading"><h2>商品问题总结</h2><span id="reviews-verification" class="reviews-badge"></span></div>
+          <p id="reviews-summary" class="reviews-summary"></p>
+          <p id="reviews-statistics" class="small muted"></p>
+          <div id="reviews-metrics" class="reviews-metrics"></div>
+          <p id="reviews-scope-note" class="small muted"></p>
+          <div id="reviews-coverage" class="reviews-coverage"></div>
+          <p id="reviews-report-notice" class="module-notice caution" hidden></p>
+        </section>
+        <section class="module-card">
+          <div class="module-card-heading"><h2>商品改进清单</h2><span id="reviews-improvement-mode"></span></div>
+          <div id="reviews-improvements"></div>
+        </section>
+        <section class="module-card">
+          <div class="module-card-heading"><h2>主要问题与评论依据</h2><span>每项均可查看评论依据</span></div>
+          <div id="reviews-issues"></div>
+          <details class="reviews-positive"><summary>客户认可的方面</summary><div id="reviews-positives"></div></details>
+        </section>
+        <section class="module-card">
+          <div class="module-card-heading"><h2>顾客提出的建议</h2><span>保留顾客原话，可追溯店铺与 SKU</span></div>
+          <div id="reviews-customer-suggestions"></div>
+        </section>
+        <section class="module-card">
+          <div class="module-card-heading"><h2>供货商沟通稿</h2><div class="reviews-export-actions"><button id="reviews-copy" type="button">复制沟通稿</button><button id="reviews-download" type="button">下载沟通稿</button></div></div>
+          <p class="small muted">直接说明主要问题和改进诉求，可补充批次与期望完成时间后用于沟通。</p>
+          <textarea id="reviews-brief" rows="9" aria-label="供货商沟通稿" readonly></textarea><p id="reviews-copy-status" class="small" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</main>

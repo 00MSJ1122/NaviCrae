@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-12",
+  "files": [
+    {
+      "source": "06_开发契约与验收/客服退货与合规知识扩展/cx-effective-contract.schema.json",
+      "asset": "assets/contracts/cx-core.schema.json",
+      "sha256": "e79f7b554fb0330de5937c243e97167320b3b14dbcc10f143d87046509cd6d34"
+    },
+    {
+      "source": "06_开发契约与验收/客服退货与合规知识扩展/cx-effective-runtime.schema.json",
+      "asset": "assets/contracts/cx-runtime.schema.json",
+      "sha256": "ea9a77b3054a4877d4f5678569550340b39c2ecc9d2b312012de7b7894280ac3"
+    },
+    {
+      "source": "06_开发契约与验收/tools.schema.json",
+      "asset": "assets/contracts/tools.schema.json",
+      "sha256": "cd6f80f217ed0e85e1404bffb1346bf1247fb3df73245eec3e45c15cb6ce33fe"
+    },
+    {
+      "source": "06_开发契约与验收/contracts.schema.json",
+      "asset": "assets/contracts/base-core.schema.json",
+      "sha256": "008c7ac98437d613fcfa517641a6cd870fde445eecbc6dc1ef44264f848271d7"
+    },
+    {
+      "source": "06_开发契约与验收/runtime.schema.json",
+      "asset": "assets/contracts/base-runtime.schema.json",
+      "sha256": "6b88d930779b5721f08cddfd41ce8cd8d0b4e1aefa0627f81b2d921765190870"
+    },
+    {
+      "source": "06_开发契约与验收/examples.json",
+      "asset": "assets/contracts/base-examples.json",
+      "sha256": "5483a2b18d035ad5e849a0d426a169c8272964df3b9658ed4f1522efaccffb1c"
+    },
+    {
+      "source": "06_开发契约与验收/base-policy.md",
+      "asset": "assets/ai/base-policy.md",
+      "sha256": "f26055d9d0f6a47e5c63e96ae6e1feb4e5a920b6246d25700e211d9939719ec7"
+    },
+    {
+      "source": "06_开发契约与验收/客服退货与合规知识扩展/procedure.md",
+      "asset": "assets/ai/cx-procedure.md",
+      "sha256": "96ccef80a633a063af6b47da2e67dc3375698d4e327dfe3b3d63d34183844801"
+    },
+    {
+      "source": "06_开发契约与验收/skills/review/procedure.md",
+      "asset": "assets/ai/review-procedure.md",
+      "sha256": "b8d877d6b64f63aaa6b34043a7eadd9a852d30931c060e3ecdd99bc80769554d"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/demo-seed.json",
+      "asset": "fixtures/demo/seed.json",
+      "sha256": "affde37439a544aa37b6556a33b21425b50db7fab16bf8ff6c636179268014b9"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/acceptance-cases.json",
+      "asset": "evals/mvp_cases.json",
+      "sha256": "5e378ed52a0b56137eaa794e10d7341d149f431006bd037ef45ad1f7038df168"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/initial-runtime.json",
+      "asset": "assets/contracts/initial-runtime.json",
+      "sha256": "59bf751004545b419526208c555395b970a713f504692e9f6cc878b641674ab1"
+    },
+    {
+      "source": "06_开发契约与验收/客服退货与合规知识扩展/cx-dev-cases.json",
+      "asset": "evals/cx_contract_cases.json",
+      "sha256": "d71fec8441a694a09f02fbf7b4665cf7ec57ac52c82ae750a8dedd4da7e0c52b"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/erp-readonly-contract.json",
+      "asset": "assets/erp/contract.json",
+      "sha256": "de0d70bf63315bd6b396ff66a387579b9b3ecb940ecf430050253ed05fcd1079"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/erp-readonly-cases.json",
+      "asset": "evals/erp_cases.json",
+      "sha256": "f4d2553c42cb5a9b92471d11075390c39ec2b719401e74bb850878218f39509d"
+    },
+    {
+      "source": "06_开发契约与验收/客服知识MVP/教学ERP公开证书.pem",
+      "asset": "assets/erp/observed-public-cert.pem",
+      "sha256": "41030145323fc8bc3724fce30fa912bb7b0e5daeed54051cf367c61faefc6cd5"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "operations-v1",
+  "tenantId": "DEMO_TA",
+  "environment": "sandbox",
+  "storeId": "SA",
+  "sourceMode": "fixture",
+  "dataAsOf": "2026-09-30T00:00:00+08:00",
+  "capturedAt": "2026-09-30T00:00:00+08:00",
+  "datasetKind": "SYNTHETIC_FIXTURE",
+  "sourceLabel": "08—13结构化合成业务验收样本",
+  "resources": {
+    "purchaseOrders": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "po1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "orderedQty": "100",
+          "pendingQty": "20",
+          "receivedQty": "80",
+          "eta": "2026-09-29T00:00:00+08:00",
+          "previousEta": "2026-09-27T00:00:00+08:00",
+          "requiredDocuments": [
+            "INVOICE",
+            "PACKING_LIST"
+          ],
+          "status": "CLOSED"
+        }
+      ]
+    },
+    "transportEvents": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "te1",
+          "purchaseId": "po1",
+          "sku": "SKU-A",
+          "occurredAt": "2026-09-28T00:00:00+08:00",
+          "node": "IN_TRANSIT",
+          "eta": "2026-09-29T00:00:00+08:00"
+        }
+      ]
+    },
+    "documents": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "d1",
+          "purchaseId": "po1",
+          "documentType": "INVOICE",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "receipts": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "r1",
+          "purchaseId": "po1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "receivedQty": "80",
+          "acceptedQty": "70",
+          "rejectedQty": "5",
+          "pendingInspectionQty": "5",
+          "occurredAt": "2026-09-28T00:00:00+08:00",
+          "final": true
+        }
+      ]
+    },
+    "qualityInspections": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "q1",
+          "receiptId": "r1",
+          "sku": "SKU-A",
+          "inspectedQty": "75",
+          "defectiveQty": "5",
+          "status": "INSPECTED"
+        }
+      ]
+    },
+    "inventory": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "i1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "system": "ERP",
+          "asOf": "2026-09-30T00:00:00+08:00",
+          "unit": "piece",
+          "bucketSemantics": "DISJOINT",
+          "stock": "100",
+          "reserved": "20",
+          "frozen": "10",
+          "unsellable": "5",
+          "available": "65"
+        },
+        {
+          "id": "i-wms-1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "system": "WMS",
+          "asOf": "2026-09-30T00:00:00+08:00",
+          "unit": "piece",
+          "bucketSemantics": "DISJOINT",
+          "stock": "100",
+          "reserved": "20",
+          "frozen": "10",
+          "unsellable": "5",
+          "available": "65"
+        }
+      ]
+    },
+    "transfers": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "t1",
+          "sku": "SKU-A",
+          "fromWarehouseId": "W1",
+          "toWarehouseId": "W2",
+          "quantity": "10",
+          "dispatchedQty": "10",
+          "receivedQty": "4",
+          "status": "IN_TRANSIT"
+        }
+      ]
+    },
+    "orders": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "o1",
+          "sku": "SKU-A",
+          "quantity": "10",
+          "allocatedQty": "5",
+          "status": "OPEN",
+          "promisedShipAt": "2026-09-28T00:00:00+08:00",
+          "promisedDeliveryAt": "2026-09-29T00:00:00+08:00",
+          "currency": "CNY"
+        }
+      ]
+    },
+    "allocations": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "a1",
+          "orderId": "o1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "quantity": "5"
+        }
+      ]
+    },
+    "packages": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "p1",
+          "orderId": "o1",
+          "sku": "SKU-A",
+          "quantity": "5",
+          "shippedQty": "3",
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    "outbounds": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "w1",
+          "orderId": "o1",
+          "packageId": "p1",
+          "sku": "SKU-A",
+          "warehouseId": "W1",
+          "quantity": "3",
+          "occurredAt": "2026-09-27T00:00:00+08:00",
+          "status": "SHIPPED"
+        }
+      ]
+    },
+    "trackingEvents": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "l1",
+          "orderId": "o1",
+          "packageId": "p1",
+          "occurredAt": "2026-09-27T01:00:00+08:00",
+          "status": "IN_TRANSIT"
+        }
+      ]
+    },
+    "tickets": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "tk1",
+          "orderId": "o1",
+          "category": "DELIVERY",
+          "status": "OPEN",
+          "occurredAt": "2026-09-29T00:00:00+08:00"
+        }
+      ]
+    },
+    "returns": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "rt1",
+          "orderId": "o1",
+          "sku": "SKU-A",
+          "requestedQty": "2",
+          "receivedQty": "1",
+          "authorizedAmount": "100",
+          "currency": "CNY",
+          "status": "RECEIVED"
+        }
+      ]
+    },
+    "refunds": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "rf1",
+          "returnId": "rt1",
+          "orderId": "o1",
+          "amount": "120",
+          "currency": "CNY",
+          "status": "SUCCEEDED"
+        }
+      ]
+    },
+    "voices": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "v1",
+          "sourceId": "msg1",
+          "caseId": "case1",
+          "orderId": "o1",
+          "sku": "SKU-A",
+          "category": "QUALITY",
+          "issue": "DEFECT",
+          "occurredAt": "2026-09-29T00:00:00+08:00",
+          "status": "OPEN"
+        },
+        {
+          "id": "v2",
+          "sourceId": "msg1",
+          "caseId": "case1",
+          "orderId": "o1",
+          "sku": "SKU-A",
+          "category": "QUALITY",
+          "issue": "DEFECT",
+          "occurredAt": "2026-09-29T00:00:00+08:00",
+          "status": "OPEN"
+        }
+      ]
+    },
+    "cohorts": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "c1",
+          "sku": "SKU-A",
+          "maturedOrders": "20",
+          "qualityComplaints": "1",
+          "matureAt": "2026-09-29T00:00:00+08:00",
+          "definitionId": "mature-30d",
+          "periodFrom": "2026-08-30T00:00:00+08:00",
+          "periodTo": "2026-09-29T00:00:00+08:00"
+        },
+        {
+          "id": "c0",
+          "sku": "SKU-A",
+          "maturedOrders": "20",
+          "qualityComplaints": "0",
+          "matureAt": "2026-08-30T00:00:00+08:00",
+          "definitionId": "mature-30d",
+          "periodFrom": "2026-07-31T00:00:00+08:00",
+          "periodTo": "2026-08-30T00:00:00+08:00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+# Local state and evidence
+var/
+.local/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+# Dependencies and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.cache/
+.superpowers/
+pytest-cache-files-*/
+.test-build/
+# Local authoring artifacts
+.github-publish-local/
+.playwright-mcp/
+.archify/
+.tmp*/
+账号.csv
+学生资料/
+简历修改/
+Thumbs.db
+.DS_Store
+
+# Generated evaluation reports
+commerce-ai-hub/docs/delivery/*
+!commerce-ai-hub/docs/delivery/.gitkeep

@@ -1,0 +1,334 @@
+{
+  "version": "cx-erp-readonly-1.0",
+  "date": "2026-11-12",
+  "source": {
+    "path": "../../../学生资料/06-接口与数据/ERP-openapi.yaml",
+    "sha256": "15f7fd5da950860d1a84cb4dda038b7165fa493914c5eb42dd7b265f18b8e128",
+    "format": "JSON content despite yaml extension",
+    "openapi": "3.0.3",
+    "infoVersion": "5.1.0",
+    "pathCount": 178,
+    "operationCount": 252
+  },
+  "baseUrl": "https://47.107.76.124/lingxing-erp",
+  "urlRule": "baseUrl without trailing slash + exact OpenAPI path; do not drop /lingxing-erp or append it twice",
+  "systemNature": "teaching independent simulated ERP, not official Lingxing product",
+  "dataSources": [
+    "fixture",
+    "erp-readonly"
+  ],
+  "modelModesIndependent": [
+    "replay",
+    "real-model"
+  ],
+  "auth": {
+    "usernameEnv": "ERP_USERNAME",
+    "passwordEnv": "ERP_PASSWORD",
+    "loginBody": {
+      "appId": "from ERP_USERNAME",
+      "appSecret": "from ERP_PASSWORD"
+    },
+    "transport": "Authorization Bearer header; never query access_token",
+    "successCode": 0,
+    "tokenPersistence": "memory only",
+    "refreshBody": {
+      "appId": "from ERP_USERNAME",
+      "refreshToken": "in-memory one-time refresh token"
+    },
+    "retry": "on401 refresh at most once then retry original GET once;403 never escalate credentials"
+  },
+  "tls": {
+    "caFile": "教学ERP公开证书.pem",
+    "observedFingerprint256": "7C:ED:AE:DD:59:71:C6:45:A9:9C:98:6E:21:FE:07:44:BD:4C:72:81:A6:8F:82:20:D5:32:6D:43:F4:7F:79:5E",
+    "hostSAN": "47.107.76.124",
+    "verification": "normal CA/hostname/validity plus pinned leaf in probe; no verify=False",
+    "trustNote": "leaf observed from explicit user host (TOFU), not independently owner-confirmed; future deployment must confirm CA/fingerprint"
+  },
+  "selected": [
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "tier": "REQUIRED",
+      "purpose": "health",
+      "envelope": "bare-health",
+      "operationId": "health__healthz",
+      "summary": "健康检查",
+      "liveObserved": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth-server/oauth/access-token",
+      "tier": "REQUIRED",
+      "purpose": "authenticate",
+      "envelope": "code-data",
+      "operationId": "access_token",
+      "summary": "本地认证 access-token",
+      "liveObserved": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth-server/oauth/refresh",
+      "tier": "REQUIRED",
+      "purpose": "refresh-once",
+      "envelope": "code-data",
+      "operationId": "refresh",
+      "summary": "本地认证 refresh",
+      "liveObserved": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "tier": "REQUIRED",
+      "purpose": "source-identity",
+      "envelope": "code-data",
+      "operationId": "me",
+      "summary": "当前管理员；必须Bearer头",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/store-authorizations",
+      "tier": "REQUIRED",
+      "purpose": "store-map",
+      "envelope": "bare-page",
+      "operationId": "list_store_authorizations",
+      "summary": "查询 store-authorizations",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sales-orders",
+      "tier": "REQUIRED",
+      "purpose": "exact-order-resolve",
+      "envelope": "bare-page",
+      "operationId": "list_sales_orders",
+      "summary": "查询 sales-orders",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sales-orders/{id}",
+      "tier": "REQUIRED",
+      "purpose": "order-facts",
+      "envelope": "bare-object",
+      "operationId": "get_sales_orders",
+      "summary": "详情 sales-orders",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "tier": "REQUIRED",
+      "purpose": "exact-sku-resolve",
+      "envelope": "bare-page",
+      "operationId": "list_products",
+      "summary": "查询 products",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/{id}",
+      "tier": "REQUIRED",
+      "purpose": "product-facts",
+      "envelope": "bare-object",
+      "operationId": "get_products",
+      "summary": "详情 products",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sales-returns",
+      "tier": "REQUIRED",
+      "purpose": "return-records-for-authorized-order",
+      "envelope": "bare-page",
+      "operationId": null,
+      "summary": "退货单查询（只读）",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sales-returns/{id}",
+      "tier": "REQUIRED",
+      "purpose": "return-record-detail",
+      "envelope": "code-data",
+      "operationId": null,
+      "summary": "退货完整明细与操作历史",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/service-templates",
+      "tier": "OPTIONAL_DISABLED",
+      "purpose": "curated-language-material",
+      "envelope": "bare-page",
+      "operationId": "serviceTemplatesList",
+      "summary": "邮件模板及版本历史",
+      "liveObserved": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/service-templates/preview",
+      "tier": "OPTIONAL_DISABLED_READ_ONLY_POST",
+      "purpose": "preview-not-send",
+      "envelope": "code-data",
+      "operationId": "serviceTemplatePreview",
+      "summary": "使用原订单预览指定模板版本",
+      "liveObserved": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customer-tickets",
+      "tier": "OPTIONAL_DISABLED",
+      "purpose": "ticket-header-only",
+      "envelope": "bare-page",
+      "operationId": "list_customer_tickets",
+      "summary": "查询 customer-tickets",
+      "liveObserved": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customer-tickets/{id}",
+      "tier": "OPTIONAL_DISABLED",
+      "purpose": "ticket-header-detail",
+      "envelope": "bare-object",
+      "operationId": "get_customer_tickets",
+      "summary": "详情 customer-tickets",
+      "liveObserved": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/record-context/sales-orders/{id}",
+      "tier": "OPTIONAL_DISABLED",
+      "purpose": "bounded-explicit-relations",
+      "envelope": "record-context",
+      "operationId": "context_sales_orders",
+      "summary": "业务关联 sales-orders",
+      "liveObserved": true
+    }
+  ],
+  "limits": {
+    "defaultPageLimit": 50,
+    "nativeFullPageMaximum": 200,
+    "adapterPageLimitMaximum": 100,
+    "maximumPagesPerQuery": 3,
+    "httpCallsPerBatch": 20,
+    "timeoutSecondsPerRequest": 5,
+    "batchDeadlineSeconds": 30
+  },
+  "fieldAllowlist": {
+    "order": [
+      "id",
+      "tenant_id",
+      "order_sn",
+      "platform_order_sn",
+      "platform",
+      "store_name",
+      "site",
+      "country",
+      "fulfillment_status",
+      "payment_status",
+      "refund_status",
+      "item_list.sku",
+      "item_list.quantity",
+      "created_at",
+      "updated_at"
+    ],
+    "product": [
+      "id",
+      "tenant_id",
+      "sku",
+      "name",
+      "model",
+      "category",
+      "product_type",
+      "material",
+      "brand",
+      "description",
+      "hs_code",
+      "customs_name",
+      "origin_country",
+      "qc_method",
+      "qc_standard",
+      "updated_at"
+    ],
+    "return": [
+      "id",
+      "return_no",
+      "order_id",
+      "state",
+      "item_list.sku",
+      "item_list.quantity",
+      "authorized_at",
+      "received_at",
+      "refunded_at",
+      "local_only"
+    ],
+    "shop": [
+      "id",
+      "tenant_id",
+      "platform",
+      "store_name",
+      "site",
+      "status_text"
+    ]
+  },
+  "excludedFields": [
+    "buyer",
+    "phone",
+    "shipping_address",
+    "amount",
+    "cost",
+    "price",
+    "unit_price",
+    "refund_amount",
+    "refund_reference",
+    "finance_id",
+    "remark",
+    "raw events.payload",
+    "entire official_attributes"
+  ],
+  "missingFacts": {
+    "deliveredAt": "NOT_DOCUMENTED; null until separately approved delivery proof",
+    "customerItemCondition": "NOT_DOCUMENTED; UNKNOWN; post-return quality_list is not pre-return condition",
+    "returnPolicy": "NOT_AVAILABLE; sales-policies contains promotion/rule, not published return rights policy",
+    "complianceAuthority": "NOT_AVAILABLE; product declaration/HS/QC are facts, not legal certification"
+  },
+  "deniedBusinessWrites": [
+    "POST /api/v1/sales-returns",
+    "POST /api/v1/sales-returns/{id}/authorize",
+    "POST /api/v1/sales-returns/{id}/receive",
+    "POST /api/v1/sales-returns/{id}/refund",
+    "POST /api/v1/sales-returns/{id}/cancel",
+    "POST /api/v1/customer-tickets",
+    "PUT /api/v1/*",
+    "DELETE /api/v1/*"
+  ],
+  "scope": {
+    "erpCredentialIsServiceCredential": true,
+    "localIdentityNeverInheritedFromErp": true,
+    "meScopeNotExposedInObservedAdminResponse": true,
+    "shopScopeSemantics": "null=unrestricted; []=no scope when the scope object is present; absence=unknown, not wildcard",
+    "mappingRequired": [
+      "localActor/storeScope",
+      "connectionProfile",
+      "erpTenantId",
+      "erpStoreAuthorizationId",
+      "exact platform/store_name/site tuple",
+      "mappingVersion"
+    ],
+    "readGuard": "validate local scope; exact server lookup then local tenant/store/ID check; re-read origin resource on ERP report/evidence access; no fetch latest into old snapshot"
+  },
+  "snapshot": {
+    "sourceSystem": "TEACHING_ERP",
+    "sourceVersion": "observed-sha256:<allowlisted payload hash>; source updated_at kept separately, not treated as immutable version",
+    "noUpstreamPointInTimeApi": true,
+    "recordCaptureWindow": true,
+    "recheckAnchorAtEnd": true,
+    "ifChanged": "one bounded recapture then ERP_SOURCE_CHANGED",
+    "fixtureAsOfMustNotApplyToErp": true,
+    "missingNeverFilledFromFixture": true
+  },
+  "liveProbeRecord": "erp-readonly-probe.json",
+  "activationState": "DESIGN_AND_PRIVILEGED_READ_PROBE_ONLY; no application connector implemented; restricted-account negative tests pending",
+  "policySource": "local-approved knowledge only; ERP templates/product attributes never auto-approved"
+}

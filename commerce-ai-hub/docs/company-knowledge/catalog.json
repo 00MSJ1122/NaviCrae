@@ -1,0 +1,34 @@
+[
+  {
+    "documentId": "COMPANY-HANDBOOK",
+    "title": "公司制度与员工手册",
+    "documentType": "HANDBOOK",
+    "reviewStatus": "APPROVED",
+    "sourceFilename": "公司制度与员工手册.md",
+    "packet": "公司制度与员工手册.json"
+  },
+  {
+    "documentId": "COMPANY-ONBOARDING",
+    "title": "新员工入职流程",
+    "documentType": "PROCESS",
+    "reviewStatus": "APPROVED",
+    "sourceFilename": "新员工入职流程.md",
+    "packet": "新员工入职流程.json"
+  },
+  {
+    "documentId": "COMPANY-BUSINESS-POLICIES",
+    "title": "跨境电商业务政策与操作规范",
+    "documentType": "POLICY",
+    "reviewStatus": "APPROVED",
+    "sourceFilename": "跨境电商业务政策与操作规范.md",
+    "packet": "跨境电商业务政策与操作规范.json"
+  },
+  {
+    "documentId": "COMPANY-PARAMETERS",
+    "title": "制度参数与确认清单",
+    "documentType": "PROCESS",
+    "reviewStatus": "APPROVED",
+    "sourceFilename": "制度参数与确认清单.md",
+    "packet": "制度参数与确认清单.json"
+  }
+]

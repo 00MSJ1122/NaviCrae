@@ -1,0 +1,20 @@
+{
+  "documentId": "COMPANY-ONBOARDING",
+  "documentType": "PROCESS",
+  "title": "新员工入职流程",
+  "version": "2026.11-official1",
+  "owner": "人力资源与用人主管",
+  "approvedBy": "公司负责人（2026-11-15会话明确确认）",
+  "sourceKind": "BUSINESS",
+  "reviewStatus": "APPROVED",
+  "sourceFilename": "新员工入职流程.md",
+  "effectiveFrom": "2026-11-15T07:31:00+08:00",
+  "effectiveUntil": "2027-11-15T00:00:00+08:00",
+  "verifiedUntil": "2027-02-15T00:00:00+08:00",
+  "supersedes": [
+    "2026.11-draft1"
+  ],
+  "requiredRoles": [],
+  "sectionRoles": {},
+  "markdownFile": "新员工入职流程.md"
+}

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": "inventory-explorer-v1",
+  "tenantId": "synthetic",
+  "environment": "sandbox",
+  "storeIds": [
+    "SA",
+    "SB"
+  ],
+  "storeNames": {
+    "SA": "Demo One",
+    "SB": "Demo Two"
+  },
+  "sourceMode": "fixture",
+  "datasetKind": "SYNTHETIC_FIXTURE",
+  "mappingHash": null,
+  "stockObservedAt": "2026-11-13T00:00:00+08:00",
+  "capturedAt": "2026-11-13T00:00:00+08:00",
+  "salesWindow": {
+    "fromDate": "2026-11-01",
+    "toDate": "2026-11-10"
+  },
+  "resources": {
+    "products": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "P1",
+          "productId": "TEE",
+          "productName": "Tee",
+          "variantName": "Red M",
+          "sku": "TEE-R-M",
+          "color": "red",
+          "size": "M",
+          "supplierName": "Demo supplier",
+          "leadDays": "5",
+          "moq": "12",
+          "pack": "6",
+          "unitCost": "10",
+          "currency": "CNY"
+        },
+        {
+          "id": "P2",
+          "productId": "TEE",
+          "productName": "Tee",
+          "variantName": "Red L",
+          "sku": "TEE-R-L",
+          "color": "red",
+          "size": "L",
+          "leadDays": "5",
+          "moq": "12",
+          "pack": "6"
+        },
+        {
+          "id": "P3",
+          "productId": "TEE",
+          "productName": "Tee",
+          "variantName": "Blue M",
+          "sku": "TEE-B-M",
+          "color": "blue",
+          "size": "M",
+          "leadDays": "5",
+          "moq": "12",
+          "pack": "6"
+        },
+        {
+          "id": "P4",
+          "productId": "SOCK",
+          "productName": "Socks",
+          "variantName": null,
+          "sku": "SOCK-X",
+          "color": null,
+          "size": null
+        }
+      ]
+    },
+    "warehouses": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "W1",
+          "name": "North",
+          "timeZone": "Asia/Shanghai"
+        },
+        {
+          "id": "W2",
+          "name": "South",
+          "timeZone": "Asia/Shanghai"
+        }
+      ]
+    },
+    "inventory": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "I0",
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "stock": "10",
+          "available": "5",
+          "reserved": "2",
+          "frozen": null,
+          "unsellable": "0",
+          "inTransit": "14",
+          "unit": "piece",
+          "asOf": "2026-11-13T00:00:00+08:00"
+        },
+        {
+          "id": "I1",
+          "sku": "TEE-R-M",
+          "warehouseId": "W2",
+          "storeId": "SA",
+          "stock": "100",
+          "available": "90",
+          "reserved": "2",
+          "frozen": null,
+          "unsellable": "0",
+          "inTransit": "0",
+          "unit": "piece",
+          "asOf": "2026-11-13T00:00:00+08:00"
+        },
+        {
+          "id": "I2",
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SB",
+          "stock": "100",
+          "available": "90",
+          "reserved": "2",
+          "frozen": null,
+          "unsellable": "0",
+          "inTransit": "0",
+          "unit": "piece",
+          "asOf": "2026-11-13T00:00:00+08:00"
+        },
+        {
+          "id": "I3",
+          "sku": "TEE-R-L",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "stock": "20",
+          "available": "15",
+          "reserved": "2",
+          "frozen": null,
+          "unsellable": "0",
+          "inTransit": "0",
+          "unit": "piece",
+          "asOf": "2026-11-13T00:00:00+08:00"
+        },
+        {
+          "id": "I4",
+          "sku": "TEE-B-M",
+          "warehouseId": "W2",
+          "storeId": "SB",
+          "stock": "100",
+          "available": "90",
+          "reserved": "2",
+          "frozen": null,
+          "unsellable": "0",
+          "inTransit": "0",
+          "unit": "piece",
+          "asOf": "2026-11-13T00:00:00+08:00"
+        }
+      ]
+    },
+    "sales": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "id": "S0",
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "soldQty": "20",
+          "openDemandQty": "2",
+          "fromDate": "2026-11-01",
+          "toDate": "2026-11-10",
+          "sourceRows": "2",
+          "sourceHash": "synthetic"
+        },
+        {
+          "id": "SA",
+          "sku": "TEE-R-M",
+          "warehouseId": "W2",
+          "storeId": "SA",
+          "soldQty": "20",
+          "openDemandQty": "2",
+          "fromDate": "2026-11-01",
+          "toDate": "2026-11-10",
+          "sourceRows": "2",
+          "sourceHash": "synthetic"
+        },
+        {
+          "id": "SB",
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SB",
+          "soldQty": "20",
+          "openDemandQty": "2",
+          "fromDate": "2026-11-01",
+          "toDate": "2026-11-10",
+          "sourceRows": "2",
+          "sourceHash": "synthetic"
+        },
+        {
+          "id": "S3",
+          "sku": "TEE-R-L",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "soldQty": "20",
+          "openDemandQty": "2",
+          "fromDate": "2026-11-01",
+          "toDate": "2026-11-10",
+          "sourceRows": "2",
+          "sourceHash": "synthetic"
+        },
+        {
+          "id": "S4",
+          "sku": "TEE-B-M",
+          "warehouseId": "W2",
+          "storeId": "SB",
+          "soldQty": "20",
+          "openDemandQty": "2",
+          "fromDate": "2026-11-01",
+          "toDate": "2026-11-10",
+          "sourceRows": "2",
+          "sourceHash": "synthetic"
+        }
+      ]
+    },
+    "arrivals": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "A1",
+          "quantity": "4",
+          "eta": "2026-11-14T00:00:00+08:00",
+          "status": "CONFIRMED"
+        },
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "A2",
+          "quantity": "6",
+          "eta": "2026-11-20T00:00:00+08:00",
+          "status": "CONFIRMED"
+        },
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "A3",
+          "quantity": "4",
+          "eta": null,
+          "status": "CONFIRMED"
+        }
+      ]
+    },
+    "batches": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "B1",
+          "remainingQty": "10",
+          "ageDays": "20"
+        }
+      ]
+    },
+    "losses": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": []
+    },
+    "history": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "H1",
+          "asOf": "2026-11-01T00:00:00+08:00",
+          "stock": "30",
+          "available": "30",
+          "unit": "piece"
+        },
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "H2",
+          "asOf": "2026-11-10T23:59:59+08:00",
+          "stock": "10",
+          "available": "5",
+          "unit": "piece"
+        }
+      ]
+    },
+    "inbounds": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "IN1",
+          "quantity": "10",
+          "occurredAt": "2026-11-05T00:00:00+08:00",
+          "status": "CONFIRMED"
+        }
+      ]
+    },
+    "quality": {
+      "status": "AVAILABLE",
+      "coverage": "COMPLETE",
+      "reason": null,
+      "records": [
+        {
+          "sku": "TEE-R-M",
+          "warehouseId": "W1",
+          "storeId": "SA",
+          "id": "Q1",
+          "inspectedQty": "100",
+          "defectiveQty": "2",
+          "blocked": false
+        }
+      ]
+    }
+  }
+}

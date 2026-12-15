@@ -1,0 +1,2923 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yf-ai:contracts:1.1",
+  "title": "本会话AI开发合同V1.1",
+  "description": "严格结构约束；身份/权限、DAG无环、主张支持、span一致性等由服务端业务校验，JSON反序列化不产生授权",
+  "$defs": {
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "tenantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "environment": {
+          "enum": [
+            "sandbox",
+            "production",
+            "test"
+          ]
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "scopeHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "authorizationEpoch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "warehouseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "skuIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "tenantId",
+        "environment",
+        "actorId",
+        "scopeHash",
+        "authorizationEpoch",
+        "storeIds",
+        "warehouseIds",
+        "skuIds"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotRef": {
+      "type": "object",
+      "properties": {
+        "snapshotId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "manifestHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "snapshotId",
+        "manifestHash"
+      ],
+      "additionalProperties": false
+    },
+    "SourceRef": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "FACT",
+            "KNOWLEDGE"
+          ]
+        },
+        "sourceSystem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "kind",
+        "sourceSystem",
+        "sourceId",
+        "sourceVersion",
+        "contentHash",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "Window": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "to": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "ReplenishmentParameters": {
+      "type": "object",
+      "properties": {
+        "horizonDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "safetyDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "baselineDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "groupBy": {
+          "enum": [
+            "SKU"
+          ]
+        }
+      },
+      "required": [
+        "horizonDays",
+        "safetyDays",
+        "baselineDays",
+        "groupBy"
+      ],
+      "additionalProperties": false
+    },
+    "FulfillmentParameters": {
+      "type": "object",
+      "properties": {
+        "stagnationHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "groupBy": {
+          "enum": [
+            "STORE",
+            "ORDER"
+          ]
+        }
+      },
+      "required": [
+        "stagnationHours",
+        "groupBy"
+      ],
+      "additionalProperties": false
+    },
+    "VocParameters": {
+      "type": "object",
+      "properties": {
+        "observationDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "minCohort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "groupBy": {
+          "enum": [
+            "SKU",
+            "STORE"
+          ]
+        }
+      },
+      "required": [
+        "observationDays",
+        "minCohort",
+        "groupBy"
+      ],
+      "additionalProperties": false
+    },
+    "ContributionParameters": {
+      "type": "object",
+      "properties": {
+        "includeAdvertising": {
+          "type": "boolean"
+        },
+        "groupBy": {
+          "enum": [
+            "SKU",
+            "STORE"
+          ]
+        }
+      },
+      "required": [
+        "includeAdvertising",
+        "groupBy"
+      ],
+      "additionalProperties": false
+    },
+    "ScenarioInput": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "enum": [
+            "REPLENISHMENT",
+            "FULFILLMENT_RISK",
+            "VOC",
+            "CONTRIBUTION"
+          ]
+        },
+        "window": {
+          "$ref": "#/$defs/Window"
+        },
+        "asOf": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "businessTimezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "skuIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "parameters": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReplenishmentParameters"
+            },
+            {
+              "$ref": "#/$defs/FulfillmentParameters"
+            },
+            {
+              "$ref": "#/$defs/VocParameters"
+            },
+            {
+              "$ref": "#/$defs/ContributionParameters"
+            }
+          ]
+        }
+      },
+      "required": [
+        "scenario",
+        "window",
+        "asOf",
+        "currency",
+        "businessTimezone",
+        "skuIds",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scenario": {
+                "const": "REPLENISHMENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/ReplenishmentParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scenario": {
+                "const": "FULFILLMENT_RISK"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/FulfillmentParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scenario": {
+                "const": "VOC"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/VocParameters"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scenario": {
+                "const": "CONTRIBUTION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "$ref": "#/$defs/ContributionParameters"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PlanningBinding": {
+      "type": "object",
+      "properties": {
+        "analysisId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "taskId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "leaseToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "capabilityReleaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "deadlineAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "budgetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bindingPhase": {
+          "const": "PLANNING"
+        },
+        "agentId": {
+          "const": "A01"
+        }
+      },
+      "required": [
+        "analysisId",
+        "taskId",
+        "planVersion",
+        "attempt",
+        "leaseToken",
+        "scope",
+        "capabilityReleaseId",
+        "deadlineAt",
+        "budgetId",
+        "bindingPhase",
+        "agentId"
+      ],
+      "additionalProperties": false
+    },
+    "TaskBinding": {
+      "type": "object",
+      "properties": {
+        "analysisId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "taskId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "leaseToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "capabilityReleaseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "deadlineAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "budgetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "bindingPhase": {
+          "const": "ANALYSIS"
+        },
+        "agentId": {
+          "enum": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08"
+          ]
+        },
+        "snapshotRef": {
+          "$ref": "#/$defs/SnapshotRef"
+        }
+      },
+      "required": [
+        "analysisId",
+        "taskId",
+        "planVersion",
+        "attempt",
+        "leaseToken",
+        "scope",
+        "capabilityReleaseId",
+        "deadlineAt",
+        "budgetId",
+        "bindingPhase",
+        "agentId",
+        "snapshotRef"
+      ],
+      "additionalProperties": false
+    },
+    "EngineBinding": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PlanningBinding"
+        },
+        {
+          "$ref": "#/$defs/TaskBinding"
+        }
+      ]
+    },
+    "ToolContext": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PlanningBinding"
+        },
+        {
+          "$ref": "#/$defs/TaskBinding"
+        }
+      ]
+    },
+    "Metric": {
+      "type": "object",
+      "properties": {
+        "metricRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "metricCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?[0-9]+(?:\\.[0-9]{1,6})?$"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "window": {
+          "$ref": "#/$defs/Window"
+        },
+        "grouping": {
+          "type": "object",
+          "properties": {
+            "storeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "skuId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "warehouseId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "storeId",
+            "skuId",
+            "warehouseId"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "COMPLETE",
+            "PARTIAL",
+            "MISSING"
+          ]
+        },
+        "ruleVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "metricRef",
+        "metricCode",
+        "value",
+        "unit",
+        "window",
+        "grouping",
+        "status",
+        "ruleVersion",
+        "evidenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "MetricClaim": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "METRIC"
+        },
+        "claimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "metricRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "renderStyle": {
+          "enum": [
+            "VALUE",
+            "CHANGE",
+            "COMPARISON"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "claimId",
+        "metricRef",
+        "evidenceIds",
+        "renderStyle"
+      ],
+      "additionalProperties": false
+    },
+    "EvidenceClaim": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EVIDENCE"
+        },
+        "claimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "claimId",
+        "text",
+        "evidenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "Claim": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/MetricClaim"
+        },
+        {
+          "$ref": "#/$defs/EvidenceClaim"
+        }
+      ]
+    },
+    "Hypothesis": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "missingSupport": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "statement",
+        "evidenceIds",
+        "missingSupport"
+      ],
+      "additionalProperties": false
+    },
+    "Gap": {
+      "type": "object",
+      "properties": {
+        "requirementId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "enum": [
+            "POLICY",
+            "FACT_DETAIL",
+            "RELATION",
+            "METRIC",
+            "SOURCE_MISSING"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "recoverableInSnapshot": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requirementId",
+        "kind",
+        "description",
+        "required",
+        "recoverableInSnapshot"
+      ],
+      "additionalProperties": false
+    },
+    "NeedEvidence": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "NEED_EVIDENCE"
+        },
+        "code": {
+          "enum": [
+            "EVIDENCE_GAP",
+            "METRIC_NOT_READY",
+            "SOURCE_MISSING",
+            "ROUND_OR_BUDGET_LIMIT",
+            "ROUND_LIMIT",
+            "CONTEXT_LIMIT"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "summary",
+        "gaps"
+      ],
+      "additionalProperties": false
+    },
+    "DomainExplanation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "DOMAIN_EXPLANATION"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "comparisonRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 3
+        },
+        "recommendationNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "summary",
+        "findings",
+        "hypotheses",
+        "limitations",
+        "comparisonRefs",
+        "recommendationNotes"
+      ],
+      "additionalProperties": false
+    },
+    "ExplanationOutcome": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DomainExplanation"
+        },
+        {
+          "$ref": "#/$defs/NeedEvidence"
+        }
+      ]
+    },
+    "ExplanationInput": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "enum": [
+            "REPLENISHMENT",
+            "FULFILLMENT_RISK",
+            "VOC",
+            "CONTRIBUTION"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "parameters": {
+          "$ref": "#/$defs/ScenarioInput"
+        },
+        "metricRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "qualityArtifactRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "mode": {
+          "enum": [
+            "DIRECT",
+            "BOUNDED"
+          ]
+        }
+      },
+      "required": [
+        "scenario",
+        "objective",
+        "parameters",
+        "metricRefs",
+        "qualityArtifactRef",
+        "evidenceIds",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "VocBatchRequest": {
+      "type": "object",
+      "properties": {
+        "operationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "methodRelease": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "feedbacks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feedbackId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "sourceHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "feedbackId",
+              "sourceHash",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "operationKey",
+        "methodRelease",
+        "feedbacks"
+      ],
+      "additionalProperties": false
+    },
+    "VocLabels": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "VOC_LABELS"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feedbackId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "sourceHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "topic": {
+                "enum": [
+                  "QUALITY",
+                  "PACKAGING",
+                  "DESCRIPTION",
+                  "DELIVERY",
+                  "OTHER",
+                  "UNKNOWN"
+                ]
+              },
+              "spans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 4000
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 4
+              },
+              "reviewReason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "feedbackId",
+              "sourceHash",
+              "topic",
+              "spans",
+              "reviewReason"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "kind",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "DomainResult": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "DOMAIN_RESULT"
+        },
+        "scenario": {
+          "enum": [
+            "REPLENISHMENT",
+            "FULFILLMENT_RISK",
+            "VOC",
+            "CONTRIBUTION"
+          ]
+        },
+        "inputHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "snapshotRef": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "dataStatus": {
+          "enum": [
+            "READY",
+            "MISSING",
+            "INVALID",
+            "DENIED"
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Metric"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DomainExplanation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "semanticStatus": {
+          "enum": [
+            "NOT_RUN",
+            "VALIDATED",
+            "INCOMPLETE",
+            "FAILED"
+          ]
+        },
+        "requiredGaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "kind",
+        "scenario",
+        "inputHash",
+        "snapshotRef",
+        "dataStatus",
+        "metrics",
+        "explanation",
+        "semanticStatus",
+        "requiredGaps",
+        "evidenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "PlanNode": {
+      "type": "object",
+      "properties": {
+        "nodeKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "agentId": {
+          "enum": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08"
+          ]
+        },
+        "taskType": {
+          "enum": [
+            "PLAN",
+            "DOMAIN",
+            "EVIDENCE",
+            "SYNTHESIS",
+            "REVIEW",
+            "REPORT_REPAIR"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "DIRECT",
+            "BOUNDED"
+          ]
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nodeKey",
+        "agentId",
+        "taskType",
+        "mode",
+        "dependsOn",
+        "required"
+      ],
+      "additionalProperties": false
+    },
+    "PlanDraft": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "PLAN_DRAFT"
+        },
+        "primaryScenario": {
+          "enum": [
+            "REPLENISHMENT",
+            "FULFILLMENT_RISK",
+            "VOC",
+            "CONTRIBUTION"
+          ]
+        },
+        "auxiliaryScenarios": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "REPLENISHMENT",
+              "FULFILLMENT_RISK",
+              "VOC",
+              "CONTRIBUTION"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanNode"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "uncoveredGoals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "parameterSuggestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParameterSuggestion"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "windowSuggestion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Window"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asOfSuggestion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extractionEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fieldPath": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "sourceText": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "fieldPath",
+              "sourceText"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "kind",
+        "primaryScenario",
+        "auxiliaryScenarios",
+        "nodes",
+        "uncoveredGoals",
+        "summary",
+        "parameterSuggestions",
+        "windowSuggestion",
+        "asOfSuggestion",
+        "extractionEvidence"
+      ],
+      "additionalProperties": false
+    },
+    "PlanningOutcome": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "PLAN_OUTCOME"
+            },
+            "plan": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/PlanDraft"
+                },
+                {
+                  "properties": {
+                    "uncoveredGoals": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "activationReasons": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "minItems": 0,
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "kind",
+            "plan",
+            "activationReasons"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/PlanningRejection"
+        }
+      ]
+    },
+    "EvidenceOutcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EVIDENCE_OUTCOME"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "strategySummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "kind",
+        "summary",
+        "evidenceIds",
+        "gaps",
+        "strategySummary"
+      ],
+      "additionalProperties": false
+    },
+    "ReportDraft": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "REPORT_DRAFT"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hypothesis"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "recommendationNotes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "summary",
+        "findings",
+        "hypotheses",
+        "limitations",
+        "recommendationNotes"
+      ],
+      "additionalProperties": false
+    },
+    "ReportCandidate": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "REPORT_CANDIDATE"
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "reportRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "candidateDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceDomainResultIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "draft": {
+          "$ref": "#/$defs/ReportDraft"
+        }
+      },
+      "required": [
+        "kind",
+        "candidateId",
+        "planVersion",
+        "reportRevision",
+        "candidateDigest",
+        "sourceDomainResultIds",
+        "draft"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewIssue": {
+      "type": "object",
+      "properties": {
+        "severity": {
+          "enum": [
+            "CRITICAL",
+            "MAJOR",
+            "MINOR"
+          ]
+        },
+        "category": {
+          "enum": [
+            "UNSUPPORTED",
+            "NUMBER",
+            "SCOPE",
+            "CAUSALITY",
+            "COVERAGE",
+            "LIMITATION",
+            "PRESENTATION"
+          ]
+        },
+        "targetClaimId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "repairKind": {
+          "enum": [
+            "REPORT_ONLY",
+            "EVIDENCE",
+            "UNSUPPORTED"
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "severity",
+        "category",
+        "targetClaimId",
+        "reason",
+        "repairKind",
+        "evidenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewDraft": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "REVIEW_DRAFT"
+        },
+        "decision": {
+          "enum": [
+            "PASS",
+            "REVISE",
+            "INSUFFICIENT"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReviewIssue"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "kind",
+        "decision",
+        "issues",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewOutcome": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "REVIEW_OUTCOME"
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "candidateDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "reportRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "review": {
+          "$ref": "#/$defs/ReviewDraft"
+        }
+      },
+      "required": [
+        "kind",
+        "candidateId",
+        "candidateDigest",
+        "planVersion",
+        "reportRevision",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "SqlPlan": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "FACT_ROWS"
+            },
+            "entity": {
+              "enum": [
+                "ORDER",
+                "SHIPMENT",
+                "TICKET",
+                "FINANCIAL",
+                "CHANNEL_DAILY"
+              ]
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "op": {
+                    "enum": [
+                      "EQ",
+                      "IN",
+                      "GTE",
+                      "LTE"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "required": [
+                  "field",
+                  "op",
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 16
+            },
+            "orderBy": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "direction": {
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "direction"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 3
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "mode",
+            "entity",
+            "fields",
+            "filters",
+            "orderBy",
+            "limit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "APPROVED_METRIC"
+            },
+            "metricCode": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "ruleVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "skuId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "storeId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "skuId",
+                "storeId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mode",
+            "metricCode",
+            "ruleVersion",
+            "parameters"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "GraphPlan": {
+      "type": "object",
+      "properties": {
+        "startLabel": {
+          "enum": [
+            "SKU",
+            "SUPPLIER",
+            "ORDER",
+            "SHIPMENT",
+            "TICKET"
+          ]
+        },
+        "canonicalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ORDER_SKU",
+              "ORDER_SHIPMENT",
+              "TICKET_ORDER",
+              "SKU_SUPPLIER"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "direction": {
+          "enum": [
+            "OUT",
+            "IN",
+            "BOTH"
+          ]
+        },
+        "maxHops": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "startLabel",
+        "canonicalId",
+        "relations",
+        "direction",
+        "maxHops",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "ModelEnvelope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "FINAL"
+            },
+            "output": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/PlanDraft"
+                },
+                {
+                  "$ref": "#/$defs/DomainExplanation"
+                },
+                {
+                  "$ref": "#/$defs/VocLabels"
+                },
+                {
+                  "$ref": "#/$defs/EvidenceOutcome"
+                },
+                {
+                  "$ref": "#/$defs/ReportDraft"
+                },
+                {
+                  "$ref": "#/$defs/ReviewDraft"
+                },
+                {
+                  "$ref": "#/$defs/SqlPlan"
+                },
+                {
+                  "$ref": "#/$defs/GraphPlan"
+                },
+                {
+                  "$ref": "#/$defs/PlanningRejection"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "TOOLS"
+            },
+            "calls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "read_metrics",
+                      "read_evidence",
+                      "search_knowledge",
+                      "compare_scenarios",
+                      "agentic_retrieve",
+                      "nl2sql",
+                      "nl2cypher",
+                      "memory_read"
+                    ]
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "description": "实际须再通过tools.schema.json中对应严格schema"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "required": [
+            "kind",
+            "calls"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/NeedEvidence"
+        }
+      ]
+    },
+    "ModelRequest": {
+      "type": "object",
+      "properties": {
+        "taskType": {
+          "enum": [
+            "PLAN",
+            "DOMAIN_EXPLAIN",
+            "VOC_CLASSIFY",
+            "EVIDENCE",
+            "SYNTHESIS",
+            "REVIEW",
+            "REPORT_REPAIR",
+            "SQL_TRANSLATE",
+            "GRAPH_TRANSLATE",
+            "SCHEMA_REPAIR"
+          ]
+        },
+        "promptRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "outputSchemaRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mode": {
+          "enum": [
+            "DIRECT",
+            "BOUNDED"
+          ]
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "SYSTEM",
+                  "USER",
+                  "ASSISTANT",
+                  "TOOL"
+                ]
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64000
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "maxOutputTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "cachePolicy": {
+          "const": "NONE"
+        }
+      },
+      "required": [
+        "taskType",
+        "promptRef",
+        "outputSchemaRef",
+        "mode",
+        "messages",
+        "maxOutputTokens",
+        "temperature",
+        "cachePolicy"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "category": {
+          "enum": [
+            "AUTH",
+            "DATA",
+            "MODEL",
+            "BUDGET",
+            "INFRA",
+            "CONTRACT"
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "safeMessage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "code",
+        "category",
+        "retryable",
+        "safeMessage"
+      ],
+      "additionalProperties": false
+    },
+    "ValidatedModelTask": {
+      "type": "object",
+      "properties": {
+        "effectiveProviderRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "effectiveModelRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "canonicalRequestHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "SYSTEM",
+                  "USER",
+                  "ASSISTANT",
+                  "TOOL"
+                ]
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64000
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "outputSchemaRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "toolSchemaRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "generation": {
+          "type": "object",
+          "properties": {
+            "maxOutputTokens": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8000
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "maxOutputTokens",
+            "temperature"
+          ],
+          "additionalProperties": false
+        },
+        "timeoutSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "physicalAttemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "effectiveProviderRef",
+        "effectiveModelRef",
+        "canonicalRequestHash",
+        "messages",
+        "outputSchemaRef",
+        "toolSchemaRefs",
+        "generation",
+        "timeoutSeconds",
+        "physicalAttemptId"
+      ],
+      "additionalProperties": false
+    },
+    "ModelResult": {
+      "type": "object",
+      "properties": {
+        "finishReason": {
+          "enum": [
+            "STOP",
+            "TOOL_CALLS",
+            "LENGTH",
+            "ERROR"
+          ]
+        },
+        "normalizedContent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128000
+        },
+        "toolCandidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "arguments": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "providerRequestId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "inputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "outputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "cachedInputTokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "inputTokens",
+            "outputTokens",
+            "cachedInputTokens"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "finishReason",
+        "normalizedContent",
+        "toolCandidates",
+        "providerRequestId",
+        "usage"
+      ],
+      "additionalProperties": false
+    },
+    "ReplenishmentParametersSuggestion": {
+      "type": "object",
+      "properties": {
+        "horizonDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "safetyDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "baselineDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        "groupBy": {
+          "enum": [
+            "SKU"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "FulfillmentParametersSuggestion": {
+      "type": "object",
+      "properties": {
+        "stagnationHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "groupBy": {
+          "enum": [
+            "STORE",
+            "ORDER"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "VocParametersSuggestion": {
+      "type": "object",
+      "properties": {
+        "observationDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "minCohort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "groupBy": {
+          "enum": [
+            "SKU",
+            "STORE"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "ContributionParametersSuggestion": {
+      "type": "object",
+      "properties": {
+        "includeAdvertising": {
+          "type": "boolean"
+        },
+        "groupBy": {
+          "enum": [
+            "SKU",
+            "STORE"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "PlanningInput": {
+      "type": "object",
+      "properties": {
+        "requestKind": {
+          "const": "NATURAL_QUESTION"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "clockAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "businessTimezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "currentWindow": {
+          "$ref": "#/$defs/Window"
+        },
+        "allowedScenarios": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "REPLENISHMENT",
+              "FULFILLMENT_RISK",
+              "VOC",
+              "CONTRIBUTION"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "defaultPolicyRef": {
+          "const": "question-defaults-v1"
+        }
+      },
+      "required": [
+        "requestKind",
+        "question",
+        "clockAt",
+        "businessTimezone",
+        "currentWindow",
+        "allowedScenarios",
+        "defaultPolicyRef"
+      ],
+      "additionalProperties": false
+    },
+    "ParameterSuggestion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "const": "REPLENISHMENT"
+            },
+            "parameters": {
+              "$ref": "#/$defs/ReplenishmentParametersSuggestion"
+            }
+          },
+          "required": [
+            "scenario",
+            "parameters"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "const": "FULFILLMENT_RISK"
+            },
+            "parameters": {
+              "$ref": "#/$defs/FulfillmentParametersSuggestion"
+            }
+          },
+          "required": [
+            "scenario",
+            "parameters"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "const": "VOC"
+            },
+            "parameters": {
+              "$ref": "#/$defs/VocParametersSuggestion"
+            }
+          },
+          "required": [
+            "scenario",
+            "parameters"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "const": "CONTRIBUTION"
+            },
+            "parameters": {
+              "$ref": "#/$defs/ContributionParametersSuggestion"
+            }
+          },
+          "required": [
+            "scenario",
+            "parameters"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PlanningRejection": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "PLANNING_REJECTED"
+        },
+        "reason": {
+          "enum": [
+            "UNSUPPORTED",
+            "AMBIGUOUS",
+            "GOAL_NOT_COVERED",
+            "PARAMETER_CONFLICT"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "unresolvedFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "uncoveredGoals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "kind",
+        "reason",
+        "summary",
+        "unresolvedFields",
+        "uncoveredGoals"
+      ],
+      "additionalProperties": false
+    },
+    "PlanningDecision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PlanDraft"
+        },
+        {
+          "$ref": "#/$defs/PlanningRejection"
+        }
+      ]
+    },
+    "ContextRequirements": {
+      "type": "object",
+      "properties": {
+        "metricCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "includePreferences": {
+          "type": "boolean"
+        },
+        "maxInputTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200000
+        }
+      },
+      "required": [
+        "metricCodes",
+        "evidenceIds",
+        "includePreferences",
+        "maxInputTokens"
+      ],
+      "additionalProperties": false
+    },
+    "EvidenceContext": {
+      "type": "object",
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "sourceRef": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sourceRef",
+        "excerpt",
+        "locator"
+      ],
+      "additionalProperties": false
+    },
+    "Preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "enum": [
+            null,
+            "zh-CN",
+            "en"
+          ]
+        },
+        "detailLevel": {
+          "enum": [
+            null,
+            "BRIEF",
+            "DETAILED"
+          ]
+        },
+        "focus": {
+          "enum": [
+            null,
+            "RISK",
+            "COST",
+            "DELIVERY"
+          ]
+        }
+      },
+      "required": [
+        "language",
+        "detailLevel",
+        "focus"
+      ],
+      "additionalProperties": false
+    },
+    "ContextEnvelope": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/EngineBinding"
+        },
+        "requirements": {
+          "$ref": "#/$defs/ContextRequirements"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "planningInput": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanningInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenarioInput": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Metric"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceContext"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "domainResults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DomainResult"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportCandidate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewOutcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "preferences": {
+          "$ref": "#/$defs/Preferences"
+        },
+        "contextFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "binding",
+        "requirements",
+        "objective",
+        "planningInput",
+        "scenarioInput",
+        "metrics",
+        "evidence",
+        "domainResults",
+        "candidate",
+        "review",
+        "gaps",
+        "preferences",
+        "contextFingerprint"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "binding": {
+                "properties": {
+                  "bindingPhase": {
+                    "const": "PLANNING"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "planningInput": {
+                "$ref": "#/$defs/PlanningInput"
+              },
+              "scenarioInput": {
+                "type": "null"
+              },
+              "metrics": {
+                "maxItems": 0
+              },
+              "evidence": {
+                "maxItems": 0
+              },
+              "domainResults": {
+                "maxItems": 0
+              },
+              "candidate": {
+                "type": "null"
+              },
+              "review": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "planningInput": {
+                "type": "null"
+              },
+              "scenarioInput": {
+                "$ref": "#/$defs/ScenarioInput"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ModelCallBinding": {
+      "type": "object",
+      "properties": {
+        "binding": {
+          "$ref": "#/$defs/EngineBinding"
+        },
+        "operationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "taskType": {
+          "enum": [
+            "PLAN",
+            "DOMAIN_EXPLAIN",
+            "VOC_CLASSIFY",
+            "EVIDENCE",
+            "SYNTHESIS",
+            "REVIEW",
+            "REPORT_REPAIR",
+            "SQL_TRANSLATE",
+            "GRAPH_TRANSLATE",
+            "SCHEMA_REPAIR"
+          ]
+        }
+      },
+      "required": [
+        "binding",
+        "operationKey",
+        "round",
+        "ordinal",
+        "taskType"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

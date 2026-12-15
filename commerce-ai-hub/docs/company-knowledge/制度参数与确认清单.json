@@ -1,0 +1,20 @@
+{
+  "documentId": "COMPANY-PARAMETERS",
+  "documentType": "PROCESS",
+  "title": "制度参数与确认清单",
+  "version": "2026.11-official1",
+  "owner": "管理层与制度责任人",
+  "approvedBy": "公司负责人（2026-11-15会话明确确认）",
+  "sourceKind": "BUSINESS",
+  "reviewStatus": "APPROVED",
+  "sourceFilename": "制度参数与确认清单.md",
+  "effectiveFrom": "2026-11-15T07:31:00+08:00",
+  "effectiveUntil": "2027-11-15T00:00:00+08:00",
+  "verifiedUntil": "2027-02-15T00:00:00+08:00",
+  "supersedes": [
+    "2026.11-draft1"
+  ],
+  "requiredRoles": [],
+  "sectionRoles": {},
+  "markdownFile": "制度参数与确认清单.md"
+}

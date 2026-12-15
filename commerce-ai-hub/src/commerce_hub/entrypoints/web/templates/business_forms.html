@@ -1,0 +1,22 @@
+<main class="hub-module forms-module" aria-labelledby="form-page-title"><header class="module-heading"><div><h1 id="form-page-title">仓储物流业务</h1><p>从业务表单提取信息，核对单据、审批并跟踪 ERP 结果。</p></div></header><div class="module-workflow" aria-label="业务处理流程"><span><b>1</b>提取表单</span><i>→</i><span><b>2</b>补齐并核对</span><i>→</i><span><b>3</b>审批通过</span><i>→</i><span><b>4</b>提交 ERP 并核对结果</span><small>每一步保留处理依据与操作记录</small></div><div id="form-error" class="module-notice caution" role="alert" hidden></div><p id="form-mode" class="module-notice"></p>
+<div class="forms-layout"><aside class="module-card forms-list-panel"><div class="module-card-heading"><h2>平台业务单</h2><button id="form-refresh">刷新</button></div>
+<label for="form-filter">状态</label><select id="form-filter"><option value="">全部</option><option value="NEEDS_COMPLETION">待补齐</option><option value="PENDING_APPROVAL">待审批</option><option value="APPROVED">待提交 ERP</option><option value="EXECUTED">已生成 ERP 单据</option><option value="UNKNOWN">待核对</option></select><div id="forms-list"></div></aside>
+<div class="forms-content"><section class="module-card forms-create-panel"><div class="module-card-heading"><h2>生成待审核单</h2><button id="form-new">新建</button></div>
+<div class="forms-fields"><label>业务类型<select id="form-kind"></select></label><label>授权店铺<select id="form-store"></select></label>
+<label>关联单据类型<select id="form-source-resource"></select></label><label>ERP 原单编号<input id="form-source-id" type="number" min="1" placeholder="填写原单详情页的记录编号"></label></div>
+<p id="form-effect" class="module-notice"></p><label for="form-source-text">签收表单或其他业务表单文字</label>
+<textarea id="form-source-text" rows="4" maxlength="50000" placeholder="签收单号：实际签收凭证编号&#10;仓库：华东服装仓&#10;采购单号：实际采购单号&#10;供应商：实际供应商&#10;入库类型：请按原单填写入库类型&#10;&#10;商品货号,实收数量&#10;实际商品货号,实际数量"></textarea>
+<div class="form-upload-row"><div><label for="form-file">或选择表单文件</label><input id="form-file" type="file" accept=".txt,.csv,.tsv,.json,.xlsx,.docx,.pdf,.png,.jpg,.jpeg"></div><button id="form-extract" class="primary">提取并生成待审核单</button></div>
+<p class="small muted">支持 PDF 文字与表格、扫描 PDF、图片、明确字段文字、单工作表 Excel 和 Word。文件不超过 500KB，PDF 最多 10 页；原始表单随单保存。识别后请对照原件核对，缺失或不清晰字段手工补齐，明确为零原样保留。</p>
+</section>
+<section id="form-detail" class="module-card" hidden><div class="module-card-heading"><h2 id="form-title"></h2><span id="form-state" class="state-pill"></span></div>
+<p id="form-detail-meta" class="small muted"></p><p id="form-detail-effect" class="module-notice"></p><div id="form-warnings"></div><div id="form-documents" class="form-actions"></div><button id="form-reextract" hidden>重新识别已上传文件并补齐未知字段</button>
+<div id="form-fields" class="forms-fields"></div><div class="form-table-wrap"><table id="form-lines"></table></div><button id="form-add-line" hidden>新增明细行</button>
+<div id="form-scan" hidden><label for="form-scan-code">扫描或录入商品货号</label><input id="form-scan-code" placeholder="扫描后回车定位商品，实际数量须人工确认"><p class="small muted">扫描只定位或新增商品行，不自动增加数量。</p></div>
+<h3>需要补齐或核对</h3><ul id="form-issues"></ul><label for="form-reason">补录或修改原因</label><input id="form-reason" maxlength="500" placeholder="填写数据依据，修改后需要重新审批">
+<button id="form-save">保存补齐内容并生成待审核版本</button><div class="form-approval"><label for="form-decision-note">审批意见</label><input id="form-decision-note" maxlength="500" placeholder="填写审核意见">
+<div class="form-actions"><button id="form-approve">审批通过</button><button id="form-reject">驳回</button><button id="form-execute" class="primary">提交 ERP</button><button id="form-reconcile">核对 ERP 结果</button></div>
+<p id="form-action-hint" class="small muted"></p></div><h3>ERP 回执</h3><div id="form-receipt" class="module-notice">尚未提交 ERP</div><h3>操作记录</h3><div id="form-events"></div></section>
+<section class="module-card forms-tools-panel"><div class="module-card-heading"><h2>物流工具与查询</h2><span>运费、承运商、渠道与仓库目录</span></div><div class="form-actions"><label>计费规则<select id="freight-rule"><option value="">读取中</option></select></label><label><span id="freight-unit-label">计费数量</span><input id="freight-quantity" type="number" min="0.001" step="any" placeholder="填写计划计费数量"></label><button id="freight-quote">运费试算</button><button id="carrier-directory">查看承运商</button><button id="channel-directory">查看物流渠道</button><button id="warehouse-directory">查看仓库</button><a href="/workbench/replenishment">库存明细与批次查询 →</a></div>
+<p class="small muted">头程物流单复用发货计划；物流时效依赖实际节点。承运商和渠道目录目前只读。</p><div id="form-tool-result" class="form-table-wrap"></div></section>
+</div></div></main>
