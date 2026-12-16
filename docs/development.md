@@ -7,8 +7,8 @@
 ## 统一平台
 
 ~~~powershell
-git clone https://github.com/00MSJ1122/NaviCrae.git
-cd NaviCrae/commerce-ai-hub
+git clone https://github.com/00MSJ1122/e-commerce-demo.git
+cd e-commerce-demo/commerce-ai-hub
 uv sync --locked
 Copy-Item .env.example .env
 ~~~
